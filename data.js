@@ -1,21 +1,35 @@
 // Read historical sessions directly into the visitor's browser.
 let nextRequest=0
+const starts=[],recent=new Map()
 const sleep=ms=>new Promise(done=>setTimeout(done,ms))
-async function session(endpoint,key){
+async function session(endpoint,key,attempt=0){
  const url='https://api.openf1.org/v1/'+endpoint+'?session_key='+key
+ if(recent.has(url))return recent.get(url)
  let cache
  try{
   cache=await caches.open('apex44-historical-1')
   const hit=await cache.match(url)
   if(hit)return await hit.json()
  }catch{}
- const start=Math.max(Date.now(),nextRequest)
+ const start=Math.max(Date.now(),nextRequest,starts.length>=28?starts.shift()+61000:0)
+ starts.push(start)
  nextRequest=start+650
  await sleep(start-Date.now())
- const response=await fetch(url,{signal:AbortSignal.timeout(45000)})
+ let response
+ try{response=await fetch(url,{signal:AbortSignal.timeout(45000)})}
+ catch(e){if(attempt<1)return session(endpoint,key,attempt+1);throw e}
+ if((response.status===429||response.status>=500)&&attempt<2){
+  const delay=response.status===429?Math.max(60000,Number(response.headers.get('retry-after')||0)*1000||0):3000
+  nextRequest=Math.max(nextRequest,Date.now()+delay)
+  const msg=response.status===429?'OpenF1 限流 · 约一分钟后自动重试':'OpenF1 暂时不可用 · 正在重试'
+  if(!$('load').hidden)$('load').textContent=msg
+  else if($('mv')?.open)$('mvInfo').textContent=msg
+  return session(endpoint,key,attempt+1)
+ }
  if(!response.ok)throw Error(response.status===429?'OpenF1 请求过多，请等一分钟再试。':'OpenF1 · '+endpoint+' · HTTP '+response.status)
  const rows=await response.json()
  if(!Array.isArray(rows)||(!rows.length&&!['pit','intervals'].includes(endpoint)))throw Error('暂无数据 · '+endpoint)
+ if(endpoint!=='intervals')recent.set(url,rows)
  try{await cache.put(url,new Response(JSON.stringify(rows)))}catch{}
  return rows
 }
@@ -30,16 +44,17 @@ function failed(error,retry,season=false){
  el.querySelector('button').onclick=retry
  el.querySelector('button:last-child').onclick=()=>{if(window.apex&&season)el.hidden=true;else openRace(window.apex?.D.key||11307)}
 }
-async function readRace(key){
+async function readRace(key,compact=false){
  const D=structuredClone(catalog[key])
  const list=['session_result','laps','stints','pit','weather','position','intervals']
  let loaded=0
- const update=()=>progress(D.title+'大奖赛 · '+D.date,loaded,list.length)
+ if(compact)list.length=4
+ const update=()=>!compact&&progress(D.title+'大奖赛 · '+D.date,loaded,list.length)
  update()
- const [results,laps,stints,pit,weather,position,intervals]=await Promise.all(list.map(async endpoint=>{
+ const [results,laps,stints,pit,weather=[],position=[],intervals=[]]=await Promise.all(list.map(async endpoint=>{
   const rows=await session(endpoint,key)
   loaded++
-  if(!$('load').querySelector('button'))update()
+  if(!compact&&!$('load').querySelector('button'))update()
   return rows
  }))
  const start=Date.parse(laps.find(a=>a.driver_number===results[0].driver_number&&a.lap_number===1).date_start)

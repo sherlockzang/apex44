@@ -152,3 +152,41 @@ dialog::backdrop{background:var(--glass)}dialog p,#guide p,.storageNote,.rcRow s
 @media(max-width:375px){#round{width:106px}#more button{font-size:10px}#worknav{gap:8px}.stats{gap:6px}body header{padding-inline:7px}.stats .tag{padding:0}#swap button{font-size:11px}}
 
 #load button{padding:10px 18px}
+#app:not(.watching) .watchOnly,.watching :is(#sand>.form,#reset,#advanced,#result,#strategyNote,#swap,.legend i:nth-of-type(2)){display:none!important}
+#worknav button.here{color:var(--ink);border-bottom-color:var(--accent)}
+.watching #sand h3{font-size:0}.watching #sand h3:before{content:"车手动态";display:block;background:none;width:auto;height:auto;font-size:14px}
+@media(min-width:1091px){.watching .grid{grid-template-columns:clamp(238px,19.6vw,326px) minmax(0,1fr) 255px}}
+#trackSheet{padding:14px 17px;border-top:1px solid var(--rule)}
+#paceList{font:13px var(--digits);margin:12px 0 24px}#paceList div{padding:8px 0;border-bottom:1px solid var(--rule)}
+#moments{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;max-height:175px;overflow:auto}
+#moments button,#trackSheet button{padding:7px;font-size:12px}
+#eventsBar{position:relative;margin:0 6px;height:10px}
+#eventsBar button{position:absolute;top:0;padding:0 3px;transform:translateX(-50%);border:none;border-radius:0;background:transparent;height:12px}
+#eventsBar button:after{content:"";display:block;width:2px;height:8px;background:var(--accent)}
+#app.focus{position:fixed;inset:0;z-index:50;overflow:auto;background:var(--panel)}
+#trackSheet #takeover,#mv .primary{background:var(--action);color:white;border:0;padding:11px 16px;font-weight:bold}
+#takeover{width:100%;margin-top:12px}
+@media(max-width:1190px){body header{height:auto;min-height:54px;flex-wrap:wrap;gap:10px;padding:7px 10px}#worknav{gap:10px;padding:0;border:none;height:38px}}
+@media(max-width:850px){body header{display:flex;justify-content:space-between}#worknav{width:100%;order:3;justify-content:space-between;height:32px}#worknav button,#worknav button:first-child{flex:auto;white-space:nowrap;padding:0;font-size:12px}#more{margin-left:auto}#meet{order:2}}
+@media(max-width:620px){#meet{order:3;width:100%}#round{flex:1;max-width:none}#worknav{order:4;gap:5px}#more button{font-size:11px}#worknav button,#worknav button:first-child{font-size:11px}}
+#mv{width:min(1160px,97vw);max-width:97vw;height:min(880px,94dvh);padding:20px 24px;overflow:auto}
+#mv h2{margin:0;font-size:20px}#mv h2 small{font:12px var(--digits)}
+#mv .mvbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:12px 0}
+#mv :is(select,input,button){font-size:13px;padding:7px 9px;max-width:100%}
+#mv input[type=number]{width:72px}#mv input[type=text]{width:130px}
+#mvRun,#mvExport{margin-left:auto}
+#mvInfo,#mv small,#mv p,#mv summary{color:var(--soft)}
+#mv .tabs{display:flex;gap:10px;border-block:1px solid var(--rule)}
+#mv .tabs button.active{color:var(--accent);border-bottom:2px solid var(--accent)}
+#mv summary{cursor:pointer;margin:16px 0}
+#mv .mvscroll{overflow:auto;max-height:calc(94dvh - 325px);min-height:180px}
+#mv table{width:100%;border-collapse:separate;border-spacing:0;white-space:nowrap}
+#mv th,#mv td{background:var(--panel);padding:7px 10px;border-bottom:1px solid var(--rule);text-align:right;font-size:13px}
+#mv th{background:var(--sub);position:sticky;top:0;z-index:2;color:var(--soft)}
+#mv tr>:first-child{position:sticky;left:0;text-align:left;z-index:1}
+#mv th:first-child{z-index:3}#mv tr:hover td{background:var(--sub)}
+#mv .up{color:var(--good)}#mv .down{color:var(--accent)}
+#mv td button{border:none;font-weight:bold;padding:4px 6px}
+#mv .mvtrend{max-width:690px;margin:auto}
+#mvControls[inert]{opacity:.55}
+@media(max-width:760px){#mv{padding:14px 10px}#mv h2{font-size:16px}#mv :is(select,input,button){font-size:12px;padding:6px}#mv .mvbar{gap:6px}#mv .tabs{gap:3px}}

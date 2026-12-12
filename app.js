@@ -54,7 +54,7 @@ async function openRace(key){
  try{
  const data=await readRace(key)
  if(g!==generation)return
- root.innerHTML=template
+ root.classList.remove('watching','focus');root.innerHTML=template
  document.getElementById('load').hidden=true
  init(data,g)
  document.title='APEX 44 · '+data.title+' '+data.date.slice(0,4)
@@ -66,6 +66,7 @@ let chosen=11307
 try{chosen=Number(localStorage.getItem('apexRace'))||chosen}catch{}
 openRace(catalog[chosen]?chosen:index[0].key)
 function init(D,serial){
+let replay
 const L=D.total,C=D.cars,$=id=>document.getElementById(id)
 const last=(a,t)=>{let l=0,r=a.length;while(l<r){let i=l+r>>1;if(a[i][0]<=t)l=i+1;else r=i}return a[l-1]},clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),colors={S:'#ff5365',M:'#ffda55',H:'#edf2f8',I:'#49df85',W:'#499dff'},names={S:'软胎',M:'中性胎',H:'硬胎',I:'半雨胎',W:'全雨胎'},mint='#37e7c2',ty=k=>'<i class=tire style="color:'+colors[k]+'">'+k+'</i>',finish=Math.max(...C.map(c=>c.end.at(-1))),lead=[0,...Array.from({length:L},(_,i)=>Math.min(...C.map(c=>c.end[i+1]??Infinity)))],lapAt=(c,t)=>{let i=c.end.findIndex(x=>x>t);return i<0?c.end.length-1:i},stint=(c,n)=>last(c.st,n),fmt=x=>typeof x=='number'?'+'+x.toFixed(3):x?.replace(' LAPS','L').replace(' LAP','L')||'—'
 let car=C.find(c=>c.d===44&&c.end.length>=L*.6)||C[0],ref=C.find(c=>c!==car&&c.end.length>L*.8),t=lead[Math.max(0,Math.min(L-4,(car.st[1]?.[0]??Math.ceil(L*.45))-5))]+5,running=false,sim=null,pit,k,lo,hi,old,after,active,order=[],hits=[],hover=null
@@ -630,6 +631,7 @@ function render(reset=false){
  $('history').textContent=p.length?'维修区 '+p.map(a=>'L'+a[0]+' · '+a[1].toFixed(1)+'s').join('　'):'尚未进站'
  $('past').textContent=$('history').textContent
  if(reset||active!=l)setPlan()
+ replay?.paint()
  $('minus').disabled=lo>hi||pit<=lo;$('plus').disabled=lo>hi||pit>=hi
  drawMap();drawPlot()
 }
@@ -796,7 +798,7 @@ function showStep(i){
  $('forward').textContent=i===5?'开始体验':'下一步 →'
  guideEl.scrollTop=0;$('forward').focus({preventScroll:true});placeTour()
 }
-$('tourBtn').onclick=()=>{pause();saved=scrollY;focusBox.hidden=false;guideEl.showModal();showStep(0)}
+$('tourBtn').onclick=()=>{replay.toggle(false);pause();saved=scrollY;focusBox.hidden=false;guideEl.showModal();showStep(0)}
 function done(){guideEl.close();focusBox.hidden=true;scrollTo(0,saved)}
 $('skip').onclick=done
 $('back').onclick=()=>showStep(Math.max(0,stepNo-1))
@@ -805,6 +807,9 @@ guideEl.oncancel=e=>{e.preventDefault();done()}
 $('notes').innerHTML+='<h4>赛会控制 · 整圈近似</h4><p>纯假设模型。指定圈开始退赛，起止圈均包含。VSC 和 SC 分别在历史领先圈时基础上增加 28、42 秒作为统一圈时。VSC 保留车距，SC 每圈消除 68% 超出每车 1.1 秒的差距，最多追回 22 秒。受控期间忽略胎速差。进站按入站圈判断，VSC / SC 分别少损失 34% / 48% 的基础进站时间，额外耗时不打折，计入下一圈。三种对照只替换已设置的区间。</p><p>全场按相同圈号推演，未处理解套、对手主动改策略及退赛后的交通变化。维持历史完赛圈数与原退赛，所有退赛车手标记为 DNF。模拟车距截至双方最后共同完成圈，黄色和紫色底纹对应 SC 与 VSC。</p>'
 $('notes').innerHTML+='<h4>红旗 · 假设模型</h4><p>圈末暂停 1–180 分钟，下一圈按顺序重启。按重启圈的历史圈时近似保留整圈落后差距。暂停时间在重启圈计入模拟总时钟，不新增圈数。静止与滚动重启按每车 0.32 / 1.05 秒排列，另加 4 / 1 秒起步时间。暂停越久，首圈冷胎影响越大，20 分钟封顶。天气选项改变重启湿度，4 圈后回归历史。以上均为原型假设。</p><p>对手保留原定换胎，同圈换胎全场免进站时损。所选车手可改用新胎或保留旧胎，替代同圈计划，后续进站仍保留。对照组不执行红旗专属换胎。红色底纹表示圈末红旗，未模拟真实维修区行驶、解套或赛事时限。</p>'
 window.onresize=()=>{drawMap();drawPlot();placeTour()};render(true);requestAnimationFrame(tick)
+ replay=installReplay({D,pause,goTime,render,clockString,lead,get:()=>({car,t,preview}),viewSim})
+ installUniverse(pause)
+ if(replay.start)replay.toggle(true,true)
 let labMode='opt',champMode='drivers',currentRecord=null,search=null
 function deltaLabel(x,dec=0,lower=false){
  const v=+x.toFixed(dec)
@@ -822,6 +827,7 @@ function snapshot(){
  return copy({key:D.key,t,driver:car.name,lo,plan,bands,drain,kg,events,...solve(plan)})
 }
 function loadSnapshot(s){
+ replay.toggle(false)
  pause();simStop();car=C.find(c=>c.name===s.driver)
  ref=C.find(c=>c!==car&&c.end.length>L*.8)||C.find(c=>c!==car)
  goTime(s.t);custom=copy(s.plan);events=copy(s.events);bands=copy(s.bands);kg=s.kg;drain=s.drain;water=wetSeries(bands,drain)
@@ -887,7 +893,7 @@ function labTab(mode){
  $('undoLab').disabled=!backups.length
  if(mode==='book')drawBook();else optimize()
 }
-$('labBtn').onclick=()=>{
+$('labBtn').onclick=()=>{if($('app').classList.contains('watching'))replay.toggle(false);
  pause();persist();currentRecord=lo<=hi?snapshot():null
  $('labContext').textContent=season+' '+D.title+' · '+car.name+' · 第 '+lo+' 圈'
  $('planBrief').innerHTML=currentRecord?'<div class="spread wrap"><span>当前方案　<strong>'+planLabel(currentRecord.plan)+'</strong></span><b class=mint>'+currentRecord.place+'</b></div><p>'+events.length+' 个事件 · '+bands.length+' 个天气段 · 载油变化 '+kg+' kg</p>':'回到较早圈数，再打开实验室搜索或保存。'
