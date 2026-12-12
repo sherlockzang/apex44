@@ -618,7 +618,7 @@ function render(reset=false){
  let [,tr,air,rain]=last(D.weather,t)||D.weather[0];$('tracktemp').textContent=tr+'°C';$('air').textContent=air+'°C';$('rain').textContent=rain?'有雨':'无雨'
  flagLabel(t>=lead[L]?'FIN':D.cond[n])
  const rank=c=>t>=finish?C.indexOf(c)+1:c.dns?100:c.dnf&&t>=c.end.at(-1)?90+C.indexOf(c)*.1:last(c.pos,t)?.[1]??c.pos[0]?.[1]??99
- order=C.slice().sort((a,b)=>rank(a)-rank(b))
+ order=C.slice().sort((a,b)=>rank(a)-rank(b)||a.name.localeCompare(b.name))
  order.forEach((c,i)=>{
  let row=$('r'+C.indexOf(c)),l=lapAt(c,t),out=c.dns?'DNS':c.dnf&&t>=c.end.at(-1)?'DNF':t>=finish&&!c.rank?'NC':'',s=stint(c,l),g=last(c.gap,t>=finish?Infinity:t)
  row.style.order=i;row.style.setProperty('--c',c.color);row.classList.toggle('sel',c==car);row.disabled=c.end.length<2

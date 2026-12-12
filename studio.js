@@ -92,7 +92,9 @@ function broadcast(D,t,lead,car){
  return events.sort((a,b)=>a.when-b.when)
 }
 function showTiming(D,car,t,blind,events,jump){
- const all=D.cars,cut=blind?t:Infinity,limit=c=>Math.max(0,c.end.findLastIndex(x=>x<=cut)),L=Math.max(...all.map(limit)),selected=new Set([car.name,'HAM','LEC','VER','NOR'])
+ const liveRank=c=>c.pos.findLast(x=>x[0]<=t)?.[1]??c.pos[0]?.[1]??99
+ const all=blind?D.cars.slice().sort((a,b)=>liveRank(a)-liveRank(b)||a.name.localeCompare(b.name)):D.cars
+ const cut=blind?t:Infinity,limit=c=>Math.max(0,c.end.findLastIndex(x=>x<=cut)),L=Math.max(...all.map(limit)),selected=new Set([car.name,'HAM','LEC','VER','NOR'])
  const dial=studio('观赛数据　/　'+D.title,'<div class=tools><button id=feed>文字直播</button><button id=high>精彩片段</button><button id=tyres>全场轮胎</button><button id=ranks>排名变化</button><button id=multi>多车对比</button></div><div id=timingBox></div>')
  const box=$('timingBox')
  function view(id){

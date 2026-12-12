@@ -73,3 +73,8 @@ test('same scenario with traces has identical ranks and monotone lap clocks',()=
  }
  assert.equal(JSON.stringify(sim.seasonReport([b],50)),JSON.stringify(sim.seasonReport([b],50)))
 })
+test('a repeated tyre cannot substitute for two dry compounds on a lapped finisher',()=>{
+ const D=race()
+ D.cars[4].end.length=48
+ assert.throws(()=>run({D4:{mode:'manual',plan:[[12,'M']]}},[],true,D),/配方/)
+})
