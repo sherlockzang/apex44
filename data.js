@@ -70,7 +70,7 @@ async function readRace(key){
   }
   if(!st.length||st[0][0]>1)st.unshift([1,'?',0])
   return {...D.roster[d],end,seg,st,rank:r.position,points:r.points,dns:r.dns,dnf:r.dnf,final:gap(r.gap_to_leader),
-   pit:rows(pit).filter(a=>a.lap_number&&a.lap_number<n).map(a=>[a.lap_number,a.lane_duration||a.pit_duration||0]).sort((a,b)=>a[0]-b[0]),
+   pit:rows(pit).filter(a=>a.lap_number&&a.lap_number<n).map(a=>[a.lap_number,a.lane_duration||a.pit_duration||D.lane]).sort((a,b)=>a[0]-b[0]),
    pos:rows(position).map(a=>[sec(a.date),a.position]),
    gap:rows(intervals).map(a=>[sec(a.date),gap(a.gap_to_leader),gap(a.interval)]).filter(a=>a[0]>=0)}
  })
