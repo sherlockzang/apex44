@@ -7,6 +7,7 @@ function applyTheme(value){
  document.documentElement.dataset.theme=current
  const button=document.getElementById('theme')
  if(!button)return
+ button.dataset.mode=current
  const label=light()?'深色':'浅色'
  button.title='切换至'+label+'模式'
  button.setAttribute('aria-label',button.title)
@@ -57,7 +58,7 @@ async function openRace(key){
  root.classList.remove('watching','focus');root.innerHTML=template
  document.getElementById('load').hidden=true
  init(data,g)
- document.title='APEX 44 · 3.2 · '+data.title+' '+data.date.slice(0,4)
+ document.title='APEX 44 · 3.3 · '+data.title+' '+data.date.slice(0,4)
  window.scrollTo(0,0)
  try{localStorage.setItem('apexRace',key)}catch{}
  }catch(e){if(g===generation){window.apex?.fillRaceMenu();failed(e,()=>openRace(key))}}
@@ -80,7 +81,7 @@ function pause(){running=false;$('play').textContent='▶'}
 function goTime(x){pause();simStop();t=clamp(x,0,finish);sim=null;render(true)}
 $('theme').onclick=()=>{preference=light()?'dark':'light';try{localStorage.setItem('apex44-appearance',preference)}catch{}applyTheme(preference);drawMap();drawPlot();render()}
 applyTheme(preference)
-$('circuit').innerHTML='<strong>'+esc(D.city)+'</strong>'+D.date.replaceAll('-',' / ')
+$('circuit').innerHTML='<strong>'+esc(D.city)+'</strong>'+D.date.replaceAll('-','.')
 const season=D.date.slice(0,4)
 function fillRaceMenu(){
 const years=[...new Set(index.map(e=>e.date.slice(0,4)))].sort().reverse()
@@ -412,7 +413,7 @@ function fieldResult(raw,plan){
  let diff=self.times.at(-1)-baseline.times.at(-1),out=self.out<=L,net=self.times.at(-1)-car.end.at(-1)
  $('simBtn').disabled=false
  $('result').innerHTML='<div class=spread><div><small>实际 → 模拟</small><b>'+(car.rank?'P'+car.rank:car.dnf?'DNF':'NC')+' → '+place(field,car)+'</b></div><div><small>策略用时差</small><b class=mint>'+(out?'—':(diff>.0001?'+':'')+diff.toFixed(2)+'s')+'</b></div><button class=link id=rcCSV>CSV ↓</button></div><div class=actions><button id=watchSim>▶ 看模拟</button><button id=standBtn>全场排名 ›</button></div><p>对比同天气、同事件的原进站方案。'+(!out&&(bands.length||events.length)?'含事件相对实况 '+(net>0?'+':'')+net.toFixed(2)+' 秒。':'')+'</p>'
- $('strategyNote').textContent='打开「实验室」保存、比较方案'+(canAdopt?'或计入平行赛季。':'。')
+ $('strategyNote').textContent='可保存当前结果、比较方案'+(canAdopt?'或计入平行赛季。':'。')
  $('advanced').open=false
  $('standBtn').onclick=showStandings
  $('watchSim').onclick=()=>{viewSim(true,true);document.querySelector('.map').scrollIntoView({block:'nearest'})}
@@ -583,18 +584,19 @@ $('commit').onclick=()=>{
  custom=draft.map(p=>({...p}));$('editor').close();form();run()
  $('result').scrollIntoView({block:'nearest'})
 }
-const longRun=()=>$('mode').value==='end'
+let toFinish=false
+const longRun=()=>toFinish
 function laterStops(){return old?car.pit.filter(([n])=>n>old):[]}
 function limits(){
  const later=laterStops()
  hi=longRun()||!later.length?car.end.length-2:later[0][0]-1
  pit=Math.min(hi,pit)
 }
-$('mode').onchange=()=>{pause();limits();form()}
+for(const id of ['keep','end'])$(id).onclick=()=>{pause();toFinish=id==='end';limits();form()}
 function setPlan(){
  events=[];field=null;quickEdited=false;water=D.wet;bands=[];kg=0;drain=.27;simStop()
  custom=null
- $('mode').value='keep'
+ toFinish=false
  active=lapAt(car,t);lo=active;let idx=car.st.findIndex(s=>s[0]>active);after=car.st[idx];old=after?after[0]-1:null;hi=(car.st[idx+1]&&idx>=0?car.st[idx+1][0]-2:car.end.length-2)
  pit=old??Math.min(hi,lo+1);k=after?.[1]??'M';$('delay').value=0
  $('rival').innerHTML=C.map((c,i)=>c==car||c.end.length<2?'':'<option value='+i+(ref==c?' selected':'')+'>'+c.name+'</option>').join('')
@@ -617,12 +619,13 @@ function form(){
  $('compound').textContent=names[k];$('rubber').innerHTML=Object.keys(names).map(x=>'<button title="'+names[x]+'" aria-label="'+names[x]+'" class="'+(k==x?'chosen':'')+'">'+ty(x)+'<small>'+names[x]+'</small></button>').join('')
  Array.from($('rubber').children).forEach((b,i)=>b.onclick=()=>{pause();quickEdited=true;k=Object.keys(names)[i];form()})
  let later=laterStops(),endLap=longRun()||!later.length?car.end.length-1:later[0][0]
- $('mode').hidden=disabled||!later.length
+ $('mode').hidden=disabled||!later.length||!!custom
+ $('keep').setAttribute('aria-pressed',!toFinish);$('end').setAttribute('aria-pressed',toFinish)
  $('plan').hidden=disabled
  $('plan').innerHTML=ty(k)+'　L'+(pit+1)+'–'+endLap+' · <strong class=mint>'+ (endLap-pit)+' 圈</strong><br>'+(longRun()&&later.length?'取消后续进站 '+later.map(a=>'L'+a[0]).join('、'):later.length?'下一停 L'+endLap+' · 换'+names[stint(car,endLap+1)[1]]:'这套胎跑到终点')+('SMH'.includes(k)&&water.slice(pit+1,endLap+1).some(v=>v>.48)?'<em>预计经过湿地阶段，干胎可能损失较多时间。</em>':'')
  $('result').innerHTML=''
  if(!old&&!quickEdited&&!custom&&!disabled)$('plan').textContent='当前胎跑到终点。改圈数或选胎可加一停。'
- $('go').textContent='运行模拟　→'
+ $('go').textContent='运行模拟'
   $('editPlan').hidden=disabled
  $('editPlan').closest('.form').classList.toggle('free',!!custom)
  if(custom){
@@ -676,7 +679,7 @@ function ctx(id){
 }
 const xs=D.track.map(p=>p[1]),ys=D.track.map(p=>p[2]),xmin=Math.min(...xs),xmax=Math.max(...xs),ymin=Math.min(...ys),ymax=Math.max(...ys)
 function drawMap(){
- let [g,w,h]=ctx('map'),scale=Math.min((w-67)/(xmax-xmin),(h-70)/(ymax-ymin)),proj=([x,y])=>[w/2+(x-(xmin+xmax)/2)*scale,h/2+(y-(ymin+ymax)/2)*scale],pts=D.track.map(a=>proj(a.slice(1)))
+ let [g,w,h]=ctx('map'),scale=Math.min((w-67)/(xmax-xmin),(h-92)/(ymax-ymin)),proj=([x,y])=>[w/2+(x-(xmin+xmax)/2)*scale,h/2+12+(y-(ymin+ymax)/2)*scale],pts=D.track.map(a=>proj(a.slice(1)))
  function line(a,b,color,size){g.beginPath();for(let i=a;i<=b;i++)g.lineTo(...pts[i%pts.length]);g.strokeStyle=color;g.lineWidth=size;g.stroke()}
  let N=pts.length;line(0,N,tone('edge'),12);line(0,N,tone('route'),10)
  let i1=D.track.findIndex(a=>a[0]>D.sector[0]),i2=D.track.findIndex(a=>a[0]>D.sector[1])
