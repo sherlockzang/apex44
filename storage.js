@@ -1,11 +1,13 @@
 const offlineEdition=typeof readRace==='undefined'
 const endpoints=['session_result','laps','stints','pit','weather','position','intervals']
-const raceUrls=r=>endpoints.map(e=>[e,r.key]).concat(r.sprint?[['session_result',r.sprint]]:[])
+const raceUrls=r=>(catalog[r.key]?.archive?[...endpoints,'drivers','race_control']:endpoints).map(e=>[e,r.key]).concat(r.sprint?[['session_result',r.sprint]]:[])
 let downloadJob=null
 function openStorage(){
- const modal=studio('数据与离线使用',offlineEdition?'<p>独立 HTML 已内置所有分站。赛季方案可在「平行宇宙」导入、导出与分享。</p>':'<div class=tools><button id=downloadAll class=hot>下载 2026 全季</button><button id=stopDownload>暂停</button><button id=clearData>清除比赛缓存</button></div><progress id=storeProgress></progress><p id=dlState role=status></p><div id=cacheRows></div><p>保存在当前浏览器，空间不足时系统可能回收缓存。清除比赛缓存不会删除策略存档。可用浏览器安装菜单或添加到主屏幕。打开「平行宇宙」可导出、导入和分享当前方案。</p>')
+ const modal=studio('数据与离线使用',offlineEdition?'<p>独立 HTML 已内置所有分站。赛季方案可在「平行宇宙」导入、导出与分享。</p>':'<div class=tools><select id=cacheYear aria-label="离线赛季"><option>2026</option><option>2025</option><option>2024</option><option>2023</option></select><button id=downloadAll class=hot>下载所选赛季</button><button id=stopDownload>暂停</button><button id=clearData>清除比赛缓存</button></div><progress id=storeProgress></progress><p id=dlState role=status></p><div id=cacheRows></div><p>保存在当前浏览器，空间不足时系统可能回收缓存。清除比赛缓存不会删除策略存档。可用浏览器安装菜单或添加到主屏幕。打开「平行宇宙」可导出、导入和分享当前方案。</p>')
  if(offlineEdition)return
- const list=[...calendar,...index.filter(r=>r.key===9558).map(r=>({...r,name:'2024 英国'}))]
+ let list=calendar
+ $('cacheYear').onchange=e=>{list=e.target.value==='2026'?calendar:seasons[e.target.value];display().catch(fail)}
+ if(globalThis.packs){$('studioMain').innerHTML='<p>独立版已内置 2026 全季、2025 澳大利亚、2024 银石和 2023 巴林。其他分站首次回放需要联网。全部赛历和历史积分可离线查看。</p>';return}
  const link=([e,k])=>'https://api.openf1.org/v1/'+e+'?session_key='+k
  const state=$('dlState'),rows=$('cacheRows')
  const display=async()=>{
@@ -16,10 +18,10 @@ function openStorage(){
    return [r.name,n+' / '+parts.length,'<button data-key="'+r.key+'" '+(n===parts.length||downloadJob?'disabled':'')+'>'+(n===parts.length?'已就绪':'预载')+'</button>']
   }))
   rows.querySelectorAll('button').forEach(b=>b.onclick=()=>download(list.filter(x=>x.key==b.dataset.key)))
-  $('downloadAll').disabled=$('clearData').disabled=!!downloadJob
+  $('cacheYear').disabled=$('downloadAll').disabled=$('clearData').disabled=!!downloadJob
   $('stopDownload').disabled=!downloadJob
   const progress=$('storeProgress')
-  progress.max=calendar.flatMap(raceUrls).length;progress.value=calendar.flatMap(raceUrls).filter(x=>hits.has(link(x))).length
+  progress.max=list.flatMap(raceUrls).length;progress.value=list.flatMap(raceUrls).filter(x=>hits.has(link(x))).length
   state.textContent=downloadJob?.label||('已缓存 '+progress.value+' / '+progress.max+' 个全季数据文件。下载支持断点续传。')
  }
  const fail=e=>state.textContent='无法写入缓存，请检查空间和浏览器权限。'+e.message
@@ -41,7 +43,7 @@ function openStorage(){
   }catch(e){result='已暂停，可继续下载。'+e.message}
   finally{downloadJob=null;await display().catch(fail);state.textContent=result}
  }
- $('downloadAll').onclick=()=>download(calendar)
+ $('downloadAll').onclick=()=>download(list)
  $('stopDownload').onclick=()=>{if(downloadJob){downloadJob.stop=true;state.textContent='当前文件完成后暂停'}}
  $('clearData').onclick=async()=>{
   if(!confirm('仅删除本站已下载的比赛数据？策略存档保留。'))return

@@ -57,7 +57,7 @@ h3{height:46px}h3:before{display:none}.center{gap:12px;grid-template-rows:minmax
 #plan{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
 .free #plan{display:block}
 #advanced summary{line-height:1.45}
-#result #watch{color:var(--t);border:1px solid #207566;background:#153a33;padding:8px 10px;flex:1}
+#result #watchSim{color:var(--t);border:1px solid #207566;background:#153a33;padding:8px 10px;flex:1}
 #result .actions{display:flex;gap:8px;align-items:stretch;margin-top:9px}
 #result #standBtn{background:#1a242e;color:#c9d5e2;flex:1;padding:8px 5px;margin:0}
 #stage .eyebrow{font-family:inherit;font-size:11px;letter-spacing:.1px}
@@ -131,8 +131,8 @@ button.row.sel,button.row.sel:hover:not(:disabled){background:var(--accentSoft);
 #advanced,#result{padding-inline:19px}#advanced summary{color:var(--soft);font-size:12px}
 #advanced #raceBtn.active,#advanced #sky.active,#plan em,#sequence em,.gold,.workbench .cross{color:var(--warn)}
 #strategyNote{color:var(--soft);margin-inline:19px}
-#result #watch,#result #standBtn{background:var(--sub);color:var(--ink);border:1px solid var(--rule)}
-#result #watch{color:var(--accent)}
+#result #watchSim,#result #standBtn{background:var(--sub);color:var(--ink);border:1px solid var(--rule)}
+#result #watchSim{color:var(--accent)}
 dialog,#guide{background:var(--panel);border:1px solid var(--rule);color:var(--ink);border-radius:8px;box-shadow:0 15px 60px #0002}
 dialog::backdrop{background:var(--glass)}dialog p,#guide p,.storageNote,.rcRow span{color:var(--soft)}
 #guide::backdrop{background:transparent}#guide button:focus-visible{outline-color:var(--accent)}#focusBox{box-shadow:0 0 0 200vmax var(--glass)}
@@ -227,3 +227,67 @@ dialog::backdrop{background:var(--glass)}dialog p,#guide p,.storageNote,.rcRow s
 #studio #prSeek{cursor:ew-resize}
 #studio .duo h3 small{color:var(--soft);font-size:12px}
 @media(max-width:520px){#studio .duo h3 small{font-size:9px}}
+
+/* Guided workspace */
+#home{padding:24px 32px;width:min(650px,94vw);max-height:94dvh;overflow:auto;border:1px solid var(--rule);border-radius:10px}
+#home::backdrop{background:var(--glass);backdrop-filter:blur(8px)}
+#home strong{font:italic 900 22px var(--mainfont);letter-spacing:-1px}
+#home i,.stageHeading svg,.choices button:hover b{color:var(--accent)}
+#home small,.leg small{color:var(--soft);font:11px var(--digits);letter-spacing:.4px}
+#home .spread button,#resume{font-size:12px;padding:7px 10px}
+.stageHeading{display:flex;align-items:center;justify-content:space-between;padding:28px 0 24px;gap:12px}
+.stageHeading h1{margin:7px 0 16px;font-size:clamp(20px,3vw,28px);letter-spacing:-.7px}
+.stageHeading svg{width:36%;height:115px;overflow:visible;margin-right:10px}
+.choices{margin:12px 0 20px;border-top:1px solid var(--rule);counter-reset:task}
+#app .choices button{display:grid;grid-template-columns:32px 1fr 1.7fr 24px;align-items:center;width:100%;border:0;border-bottom:1px solid var(--rule);background:none;text-align:left;padding:19px 6px;border-radius:0;gap:9px}
+#app .choices button:hover{background:var(--sub)}
+.choices button:before{counter-increment:task;content:counter(task,decimal-leading-zero);font:12px var(--digits);color:var(--soft)}
+.choices button:after{content:"→";text-align:right;font-size:18px}
+.choices b{font-size:16px}.choices span,#windowHint,#calNote,.calGrid p,.brief{font-size:13px;line-height:1.65;color:var(--soft)}
+.guided #worknav :is(#champBtn,#universeBtn),.guided #more :is(#tourBtn,#modelBtn,#dataHub),#app:not(.guided) #settingsBtn,#app:not(.guided) #seasonDesk,.guided.watching #labBtn{display:none!important}
+#switchMode,#taskBtn,#settingsBtn{font-size:12px;padding:7px 9px;white-space:nowrap}
+#taskBtn{color:var(--accent)}
+#app #mvControls[inert],#app [hidden]{display:none!important}
+#app #files{margin:0;position:relative}#app #files summary{margin:0;padding:8px;cursor:pointer}
+#files>div{padding:12px;background:var(--sub);border:1px solid var(--rule)}
+#mv.shortcut{width:min(750px,96vw);height:fit-content;min-height:0}
+#mv.shortcut #mvRun{margin-left:0;width:100%;padding:13px}
+#mv.shortcut #mvControls{display:flex;flex-direction:column}
+#mv.shortcut #mvControls>div:first-child{display:contents}
+#mv.shortcut #mvControls>div:first-child>:not(#mvRun){align-self:flex-start;margin-bottom:6px}
+#mv.shortcut #mvRun{order:4}
+#mv.shortcut #mvControls>details{order:5}
+#mv.shortcut #mvTabs[hidden]{display:none}
+#mv.shortcut #mvControls{display:grid;grid-template-columns:auto auto 1fr;gap:8px}
+#mv.shortcut :is(#mvRun,#mvBody,#mvControls>details,#mvTabs){grid-column:1/-1}
+#mv.shortcut #mvLevel{justify-self:end}
+#mv .brief{padding:15px 0 18px;border-top:1px solid var(--rule)}
+#mv .brief label{display:block;margin-top:14px}
+#mv .brief select{margin-left:8px}
+#mv .brief strong{color:var(--ink)}
+#mv .brief p{margin:6px 0}
+.calGrid{display:grid;grid-template-columns:minmax(260px,2fr) minmax(0,3fr);gap:26px}
+.leg{display:grid;grid-template-columns:26px 1fr repeat(3,34px);align-items:center;padding:6px 0;border-bottom:1px solid var(--rule);gap:5px}
+.leg span{color:var(--soft);font:12px var(--digits)}
+#legs{max-height:49vh;overflow:auto}#remaining button{margin:5px 5px 0 0}
+#calTitle{padding:8px;border:1px solid var(--rule);background:var(--sub);border-radius:4px;min-width:0}
+#app #studio:has(.choices){width:min(680px,96vw)}
+#mv:has(#mvControls[inert]){height:fit-content;min-height:0}
+@media(max-width:760px){
+ #home{padding:16px}.stageHeading{padding:22px 0 10px}.stageHeading svg{width:28%;height:85px}
+ #app .choices button{grid-template-columns:26px 1fr 18px;padding:12px 2px;gap:3px}
+ .choices span{grid-column:2;font-size:12px}.choices button:after{grid-column:3;grid-row:1/3}
+ .calGrid{display:block}#legs{max-height:32vh}#app #more{gap:3px}#app #more button,#app #taskBtn{padding:6px;font-size:11px}
+ #mv.shortcut #mvControls{grid-template-columns:1fr 1fr}#mv.shortcut #mvLevel{grid-column:1/-1;justify-self:start}
+ #mv.shortcut #mvSlot{max-width:110px}#app #mv{padding:13px}
+}
+#pitRange{font-size:12px;border-top:1px solid var(--rule);padding-top:9px}
+#pitRange summary{cursor:pointer;color:var(--ink)}
+#pitRange .spread{padding-top:7px;font-variant-numeric:tabular-nums}
+#app #watchSim{background:var(--sub);color:var(--ink);border:1px solid var(--rule)}
+@media(max-width:620px){#calScores .pan :is(th,td){font-size:12px;padding:8px 6px}#app #studio .calGrid .tools{flex-wrap:wrap}}
+#calScores [data-split]:not([data-split=close]){background:transparent;color:var(--ink);font-weight:650;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--edge);padding:0;border:0}
+#calSplit{padding:12px;background:var(--sub);margin:10px 0}
+#calSplit .pan{max-height:220px}
+#calSplit svg.trend{min-width:0;width:100%;display:block}
+#lastCalendar{max-width:100%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin:0 0 12px}

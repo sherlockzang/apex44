@@ -46,6 +46,12 @@ function installReplay({D,pause,goTime,render,clockString,lead,get,viewSim}){
   }
   if(prev===n)return
   prev=n
+  const now=car.end[n],phase=D.cond[Math.min(n+1,D.total)],cost=D.loss*(phase==='SC'?.52:phase==='VSC'?.66:1)
+  const active=D.cars.filter(c=>c.end[n]&&c.end[n]<=t)
+  const gaps=D.cars.filter(c=>c!==car&&!c.dns&&!(c.dnf&&c.end.at(-1)<=t)).map(c=>c.gap.findLast(g=>g[0]<=t)?.[1]??(c.pos.findLast(g=>g[0]<=t)?.[1]===1?0:null))
+  const gap=car.gap.findLast(g=>g[0]<=t)?.[1]??(active.every(c=>c.end[n]>=now)?0:null)
+  const pos=typeof gap==='number'?1+gaps.filter(g=>typeof g==='number'&&g<gap+cost).length:null
+  $('windowHint').textContent=n>=car.end.length-1?'已结束本次出赛':phase==='RED'?'红旗期间暂停进站估计':n?'当前进站约损失 '+cost.toFixed(1)+' 秒'+(pos&&gaps.every(g=>typeof g==='number')?' · 预计回到 P'+pos:'')+'（历史估计）':'第 1 圈结束后显示进站估计'
   const laps=car.end.slice(1,n+1).map((x,i)=>x-car.end[i]),best=Math.min(...laps)
   $('paceList').innerHTML=laps.length?laps.slice(-6).reverse().map((x,i)=>'<div class=spread><span>L'+(n-i)+'</span><b>'+Math.floor(x/60)+':'+(x%60).toFixed(3).padStart(6,'0')+'</b><small>'+(x===best?'个人最快':'+ '+(x-best).toFixed(3))+'</small></div>').join(''):'等待首圈完成'
  }

@@ -57,16 +57,18 @@ async function openRace(key){
  root.classList.remove('watching','focus');root.innerHTML=template
  document.getElementById('load').hidden=true
  init(data,g)
- document.title='APEX 44 · '+data.title+' '+data.date.slice(0,4)
+ document.title='APEX 44 · 3.2 · '+data.title+' '+data.date.slice(0,4)
  window.scrollTo(0,0)
  try{localStorage.setItem('apexRace',key)}catch{}
- }catch(e){failed(e,()=>openRace(key))}
+ }catch(e){if(g===generation){window.apex?.fillRaceMenu();failed(e,()=>openRace(key))}}
 }
+registerArchive()
 let chosen=11307
 try{chosen=Number(localStorage.getItem('apexRace'))||chosen}catch{}
-openRace(catalog[chosen]?chosen:index[0].key)
+openRace(catalog[chosen]&&(!globalThis.packs||packs[chosen]||navigator.onLine)?chosen:11307)
 function init(D,serial){
 let replay
+const canAdopt=calendar.some(r=>r.key===D.key)
 const L=D.total,C=D.cars,$=id=>document.getElementById(id)
 const last=(a,t)=>{let l=0,r=a.length;while(l<r){let i=l+r>>1;if(a[i][0]<=t)l=i+1;else r=i}return a[l-1]},clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),colors={S:'#ff5365',M:'#ffda55',H:'#edf2f8',I:'#49df85',W:'#499dff'},names={S:'软胎',M:'中性胎',H:'硬胎',I:'半雨胎',W:'全雨胎'},mint='#37e7c2',ty=k=>'<i class=tire style="color:'+colors[k]+'">'+k+'</i>',finish=Math.max(...C.map(c=>c.end.at(-1))),lead=[0,...Array.from({length:L},(_,i)=>Math.min(...C.map(c=>c.end[i+1]??Infinity)))],lapAt=(c,t)=>{let i=c.end.findIndex(x=>x>t);return i<0?c.end.length-1:i},stint=(c,n)=>last(c.st,n),fmt=x=>typeof x=='number'?'+'+x.toFixed(3):x?.replace(' LAPS','L').replace(' LAP','L')||'—'
 let car=C.find(c=>c.d===44&&c.end.length>=L*.6)||C[0],ref=C.find(c=>c!==car&&c.end.length>L*.8),t=lead[Math.max(0,Math.min(L-4,(car.st[1]?.[0]??Math.ceil(L*.45))-5))]+5,running=false,sim=null,pit,k,lo,hi,old,after,active,order=[],hits=[],hover=null
@@ -79,10 +81,26 @@ function goTime(x){pause();simStop();t=clamp(x,0,finish);sim=null;render(true)}
 $('theme').onclick=()=>{preference=light()?'dark':'light';try{localStorage.setItem('apex44-appearance',preference)}catch{}applyTheme(preference);drawMap();drawPlot();render()}
 applyTheme(preference)
 $('circuit').innerHTML='<strong>'+esc(D.city)+'</strong>'+D.date.replaceAll('-',' / ')
-const years=[...new Set(index.map(e=>e.date.slice(0,4)))].sort().reverse(),season=D.date.slice(0,4)
+const season=D.date.slice(0,4)
+function fillRaceMenu(){
+const years=[...new Set(index.map(e=>e.date.slice(0,4)))].sort().reverse()
 $('year').innerHTML=years.map(y=>'<option '+(y==season?'selected':'')+'>'+y+'</option>').join('')
-$('round').innerHTML=index.filter(e=>e.date.startsWith(season)).map(e=>'<option value="'+e.key+'" '+(e.key===D.key?'selected':'')+'>'+e.flag+'  R'+String(e.round).padStart(2,'0')+'  '+e.title+'大奖赛</option>').join('')
-$('year').onchange=e=>openRace(index.find(v=>v.date.startsWith(e.target.value)).key)
+$('round').innerHTML=index.filter(e=>e.date.startsWith(season)).map(e=>'<option value="'+e.key+'" '+(e.key===D.key?'selected':'')+'>'+e.flag+'  R'+String(e.round).padStart(2,'0')+'  '+e.title+'大奖赛'+(globalThis.packs&&!packs[e.key]?' · 联网':'')+'</option>').join('')
+}
+fillRaceMenu()
+$('year').onchange=async e=>{
+ const list=index.filter(v=>v.date.startsWith(e.target.value))
+ const packed=list.find(v=>globalThis.packs?.[v.key])
+ if(packed)return openRace(packed.key)
+ if(!navigator.onLine&&'caches' in window){
+  try{
+   const saved=new Set((await (await caches.open('apex44-historical-1')).keys()).map(r=>r.url))
+   const ready=list.find(v=>raceUrls(v).every(([ep,key])=>saved.has('https://api.openf1.org/v1/'+ep+'?session_key='+key)))
+   if(ready)return openRace(ready.key)
+  }catch{}
+ }
+ openRace(list[0].key)
+}
 $('round').onchange=e=>openRace(+e.target.value)
 $('cityTag').textContent=D.city+'   /   '+D.date.replaceAll('-','.')
 $('lapsTotal').textContent='/ '+L
@@ -393,11 +411,20 @@ function fieldResult(raw,plan){
  let baseline=raceModel(car.end,historyPlan(),undefined,true).find(r=>r.c===car)
  let diff=self.times.at(-1)-baseline.times.at(-1),out=self.out<=L,net=self.times.at(-1)-car.end.at(-1)
  $('simBtn').disabled=false
- $('result').innerHTML='<div class=spread><div><small>实际 → 模拟</small><b>'+(car.rank?'P'+car.rank:car.dnf?'DNF':'NC')+' → '+place(field,car)+'</b></div><div><small>策略用时差</small><b class=mint>'+(out?'—':(diff>.0001?'+':'')+diff.toFixed(2)+'s')+'</b></div><button class=link id=rcCSV>CSV ↓</button></div><div class=actions><button id=watch>▶ 看模拟</button><button id=standBtn>全场排名 ›</button></div><p>对比同天气、同事件的原进站方案。'+(!out&&(bands.length||events.length)?'含事件相对实况 '+(net>0?'+':'')+net.toFixed(2)+' 秒。':'')+'</p>'
- $('strategyNote').textContent='打开「策略实验室」可保存、比较或计入平行赛季。'
+ $('result').innerHTML='<div class=spread><div><small>实际 → 模拟</small><b>'+(car.rank?'P'+car.rank:car.dnf?'DNF':'NC')+' → '+place(field,car)+'</b></div><div><small>策略用时差</small><b class=mint>'+(out?'—':(diff>.0001?'+':'')+diff.toFixed(2)+'s')+'</b></div><button class=link id=rcCSV>CSV ↓</button></div><div class=actions><button id=watchSim>▶ 看模拟</button><button id=standBtn>全场排名 ›</button></div><p>对比同天气、同事件的原进站方案。'+(!out&&(bands.length||events.length)?'含事件相对实况 '+(net>0?'+':'')+net.toFixed(2)+' 秒。':'')+'</p>'
+ $('strategyNote').textContent='打开「实验室」保存、比较方案'+(canAdopt?'或计入平行赛季。':'。')
  $('advanced').open=false
  $('standBtn').onclick=showStandings
- $('watch').onclick=()=>{viewSim(true,true);document.querySelector('.map').scrollIntoView({block:'nearest'})}
+ $('watchSim').onclick=()=>{viewSim(true,true);document.querySelector('.map').scrollIntoView({block:'nearest'})}
+ if(plan.length&&!out){
+  const moves=[-1,0,1].map(offset=>{
+   const moved=copy(plan),lap=moved[0].lap+=offset
+   if(lap<Math.max(1,lo)||lap>car.end.length-2||lap>=moved[1]?.lap||tyreIssue(moved))return ''
+   const item=solve(moved),change=item.time-self.times.at(-1)
+   return '<div class=spread><span>L'+lap+' · '+(offset<0?'早一圈':offset?'晚一圈':'当前')+'</span><b>'+item.place+'</b><span>'+(offset?(change>0?'+':'')+change.toFixed(2)+' s':'基准')+'</span></div>'
+  })
+  $('result').insertAdjacentHTML('beforeend','<details id=pitRange><summary>早停或晚停一圈会怎样？</summary>'+moves.join('')+'<p>仅移动计划首停，其他条件不变。负值代表比当前方案更快。</p></details>')
+ }
  $('rcCSV').onclick=()=>{
  let lines=['lap,phase,position,driver,completed_laps,time_s,status,red_minutes,restart,tyre']
  for(let n=lo;n<=L;n++)tableAt(field,n).forEach((r,i)=>lines.push([n,statusAt(n),r.state?'':i+1,r.c.name,r.lap,r.time.toFixed(3),r.state||'RUN',redAt(n)?.minutes??'',redAt(n-1)?.start??'',r.state?'':last(r.adjusted,r.lap)?.[1]].join(',')))
@@ -495,6 +522,7 @@ function wetEffect(r,n,baseline){
 function modelInfo(){
  const [count,mae,flat,p90]=D.test; const [N,A,B,wins]=[12108, 0.5246, 0.5246, 10]
  $('notes').innerHTML='<p>'+D.date+' · '+D.city+' · '+C.length+' 位车手 · '+L+' 圈</p><h4>本站回测</h4><p>在符合条件的干地胎段中，用前 4 圈估计基础速度，每次预测后 3 圈。各轮只用截至当时的圈速重新拟合。排除非绿旗、进出站和异常慢圈，误差仅代表筛选后的样本。</p><table><tr><th>有效预测</th><th>平均绝对误差</th><th>恒速基准</th><th>90% 分位</th></tr><tr><td>'+count+' 圈</td><td>'+mae+' s</td><td>'+flat+' s</td><td>'+p90+' s</td></tr></table><p>'+(mae<flat?'本站误差低于恒速基准。':'本站未优于恒速基准，谨慎解读。')+' 此项只检验短期圈速，无法验证未发生的策略或名次。</p><details><summary>2026 全季回测 · 23 站</summary><p>共 '+N+' 个有效预测圈。模型平均绝对误差 '+A.toFixed(4)+' 秒，恒速基准 '+B.toFixed(4)+' 秒。按分站统计，模型在 '+wins+' 站误差更小。尚未显示稳定的预测优势。</p></details><h4>轮胎与燃油</h4><table><tr><th>配方</th><th>样本段</th><th>基础衰退</th><th>加速衰退起点</th><th>后段样本</th></tr>'+Object.entries(D.fit).map(([x,[count,s,k,q,m,found]])=>'<tr><td>'+ty(x)+'</td><td>'+count+'</td><td>'+s.toFixed(3)+' s/圈</td><td>'+k+' 圈'+(found?'':' *')+'</td><td>'+m+'</td></tr>').join('')+'</table><p>按胎段取相隔至少 3 圈的斜率中位数，用载油消耗假设修正后与经验先验加权。比较同一胎段前后窗口的衰退速度。至少 4 段且多数明显加速时选用本站拐点，否则沿用圈数比例先验（*）。拐点后增加二次损失。零样本使用先验，雨胎为经验参数。假设全程消耗 90 kg，每公斤影响 0.031 秒/圈，实车油量未知。</p><p>本站净进站损失估计 '+D.loss+' 秒，'+D.lossCount+' 个可用样本。用进出站两圈相对附近干净圈估算，缺样本时取维修区耗时减 7 秒。天气湿度根据降雨和轮胎使用比例估算。修改天气后对手不会主动换胎。</p><details><summary>数据来源与限制</summary><p>OpenF1 '+D.key+' · 以最终分类校准完成时间。'+D.missing+' 条缺失圈时按相邻计时点估计。'+('以 '+C[0].name+' 第 '+D.reference+' 圈定位点绘图，各车位置按分段时间插值。')+' 模拟位置按圈时推算。排名按完成圈数及用时排序，保留实际退赛和套圈结果，不推演解套、对手主动反应或判罚变化。原始比赛的旗况及中断已包含在历史圈时中，自定义事件叠加在此基础上。</p><p><a target="_blank" href="https://api.openf1.org/v1/session_result?session_key='+D.key+'">OpenF1 原始成绩 ↗</a>　<a target="_blank" href="https://www.formula1.com/en/results/'+season+'/races">F1 赛季成绩 ↗</a></p></details>'
+if(D.archive)$('notes').innerHTML='<p>'+D.date+' · '+D.city+' · '+L+' 圈</p><h4>干地单圈回测</h4><p>用前四个连续净圈的平均值与限幅趋势预测下一圈。排除进出站、湿地和受控圈。有效样本 '+count+'，平均绝对误差 '+mae+' 秒，恒速基准 '+flat+' 秒，90% 分位 '+p90+' 秒。缺样本显示 —。</p><p>同一赛道复用历史轮廓，按分段计时估位。干胎按本站相隔三圈的斜率、燃油修正和经验值估计。库存默认每款干胎两套，换胎损失按维修区中位时间减七秒估计。旗况按圈近似。回测不验证策略收益。</p>'
 }
 let quickEdited=false,custom=null,draft=[]
 function pitFee(d){return clamp(D.loss+(d??D.lane)-D.lane,5,55)}
@@ -532,7 +560,9 @@ function paintEditor(){
  input.onchange=()=>input.value=draft[i].extra
  row.querySelector('button').onclick=()=>{draft.splice(i,1);paintEditor()}
  })
- $('sequence').innerHTML=strips(draft)
+ const issue=tyreIssue(draft)
+ $('sequence').innerHTML=strips(draft)+(issue?'<em>'+esc(issue)+'</em>':'')
+ $('commit').disabled=!!issue
  $('addStop').disabled=draft.length>=max-lo+1
  $('commit').textContent='模拟 · 后续 '+draft.length+' 停 →'
 }
@@ -610,7 +640,7 @@ $('delay').oninput=()=>{pause();quickEdited=true;form()}
 function render(reset=false){
  if(preview&&!reset)return renderSim()
  $('timingTitle').textContent='历史排名'
- $('sceneTitle').textContent='分段估位'
+ $('sceneTitle').textContent='分段估位'+(D.inferredStops?' · 进站按胎段推算':'')+(D.inferredGaps?' · 圈末车距':'')
  $('name').value=C.indexOf(car)
  let n=lead.findIndex(x=>x>t);if(n<0)n=L
  $('lap').textContent=String(n).padStart(2,'0');$('seek').value=t;$('jump').value=t>=finish?L+1:n
@@ -632,7 +662,7 @@ function render(reset=false){
  $('team').textContent=car.team+' · P'+(order.indexOf(car)+1);$('num').textContent=$('badge').textContent=car.d;$('num').style.color=$('car').style.color=car.color;$('car').style.setProperty('--ty',(colors[s[1]]||'#8994a3'))
  $('current').innerHTML=ty(s[1])+' '+(names[s[1]]||'未知配方')+' · '+(l-s[0]+s[2]+1)+' 圈';$('stops').textContent=p.length+' 次进站'
  $('bars').innerHTML=car.st.filter(a=>a[0]<=l).map(([a,b],i)=>'<span style="background:'+colors[b]+';flex:'+(Math.min(l+1,car.st[i+1]?.[0]||99)-a)+'"></span>').join('')
- $('history').textContent=p.length?'维修区 '+p.map(a=>'L'+a[0]+' · '+a[1].toFixed(1)+'s').join('　'):'尚未进站'
+ $('history').textContent=p.length?'维修区 '+p.map(a=>'L'+a[0]+' · '+(D.inferredStops?'估时 ':'' )+a[1].toFixed(1)+'s').join('　'):'尚未进站'
  $('past').textContent=$('history').textContent
  if(reset||active!=l)setPlan()
  replay?.paint()
@@ -689,6 +719,8 @@ function tyreIssue(plan){
  const used=car.st.filter(s=>s[0]<=lo).map(s=>s[1]),available={I:4,W:3,...insights[D.key].stock[car.name]}
  const past=historyPlan()
  if(plan.length===past.length&&plan.every((p,i)=>p.lap===past[i].lap&&p.tyre===past[i].tyre))return ''
+ const rule=checkHistoricalTyres(D.key,car,lo,plan,car.dnf||!car.rank||events.some(e=>e.kind==='DNF'&&e.id===car.d))
+ if(rule)return rule
  for(const p of plan){
   if(used.filter(x=>x===p.tyre).length>=available[p.tyre]&&!past.some(q=>q.lap===p.lap&&q.tyre===p.tyre))return '超出 '+p.tyre+' 胎估计库存'
   used.push(p.tyre)
@@ -915,9 +947,9 @@ $('labBtn').onclick=()=>{if($('app').classList.contains('watching'))replay.toggl
  pause();persist();currentRecord=lo<=hi&&!tyreIssue(stopsToRun())?snapshot():null
  $('labContext').textContent=season+' '+D.title+' · '+car.name+' · 第 '+lo+' 圈'
  $('planBrief').innerHTML=currentRecord?'<div class="spread wrap"><span>当前方案　<strong>'+planLabel(currentRecord.plan)+'</strong></span><b class=mint>'+currentRecord.place+'</b></div><p>'+events.length+' 个事件 · '+bands.length+' 个天气段 · 载油变化 '+kg+' kg</p>':'回到较早圈数，再打开实验室搜索或保存。'
- $('savePlan').disabled=!currentRecord;$('adopt').disabled=!currentRecord||season!=='2026'
+ $('savePlan').disabled=!currentRecord;$('adopt').disabled=!currentRecord||!canAdopt
  $('planName').value=''
- $('labMsg').textContent=season==='2026'?(vault.slots[vault.slot][D.key]?'将替换赛季 '+slotName()+' 的本站成绩，可撤销。':'计入后只修改赛季 '+slotName()+' 的本站成绩。'):'2024 银石仅支持策略对比。'
+ $('labMsg').textContent=canAdopt?(vault.slots[vault.slot][D.key]?'将替换赛季 '+slotName()+' 的本站成绩，可撤销。':'计入后只修改赛季 '+slotName()+' 的本站成绩。'):'非 2026 分站可保存策略，历史积分在自定义赛历查看。'
  $('adopt').textContent='计入赛季 '+slotName()+' →'
  $('lab').showModal();$('lab').scrollTop=0;labTab(currentRecord&&!car.dnf&&currentRecord.place.startsWith('P')?'opt':'book')
 }
@@ -937,7 +969,7 @@ function undo(){
 }
 $('undoLab').onclick=$('undoSeason').onclick=undo
 $('adopt').onclick=()=>{
- if(!currentRecord||season!=='2026')return
+ if(!currentRecord||!canAdopt)return
  modify(()=>vault.slots[vault.slot][D.key]={...currentRecord,label:$('planName').value.trim()||planLabel(currentRecord.plan)})
  $('lab').close();$('through').value=23;champMode='drivers';$('champBtn').click()
 }
@@ -987,5 +1019,6 @@ $('seasonCSV').onclick=()=>{
  a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
 
-window.apex={D,C,goTime,run,viewSim,loadSnapshot,get state(){return {car,ref,field,sim,lo,pit,t,preview,water,events}}}
+window.apex={D,C,fillRaceMenu,goTime,run,viewSim,loadSnapshot,get state(){return {car,ref,field,sim,lo,pit,t,preview,water,events}}}
+installDesk(D,pause,season,serial)
 }

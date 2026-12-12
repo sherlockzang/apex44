@@ -1,11 +1,11 @@
 // Recompute one round from the saved settings, keeping lap traces out of localStorage.
-function parallel(D,cfg,bonus,saved,onSelect){
+function parallel(D,cfg,bonus,saved,onSelect,follow='HAM'){
  const sim=runUniverse(D,{...cfg,trace:true},bonus)
  if(sim.rows.some(x=>!saved.rows.some(y=>y.id===x.id&&x.rank===y.rank&&Math.abs(x.elapsed-y.elapsed)<.01)))throw Error('计时版本不同，请重新推演该赛季')
  const byName=Object.fromEntries(D.cars.map(c=>[c.name,c]))
  const sides=[D.cars.map(c=>({id:c.name,ends:c.end,rank:c.rank,first:c.st[0][1],plan:c.st.slice(1).map(([n,k])=>[n-1,k]),out:c.dnf||c.dns,status:c.dns?'DNS':c.dnf?'DNF':''})),sim.rows]
  const end=Math.max(...sides.flat().map(c=>c.ends.at(-1)))
- const dlg=studio('双屏回放　/　'+D.title,'<div class=tools><select id=prRound aria-label="回放分站">'+calendar.map(e=>'<option value="'+e.key+'" '+(e.key===D.key?'selected':'')+'>R'+e.round+' '+e.name+'</option>').join('')+'</select><select id=prDriver aria-label="跟随车手">'+sides[0].map(c=>'<option '+(c.id==='HAM'?'selected':'')+'>'+c.id+'</option>').join('')+'</select><button id=prSingle>只看模拟</button><button id=prPlay class=hot>▶ 播放</button><select id=prSpeed aria-label="回放倍速">'+[1,5,10,30,60,120].map(n=>'<option value="'+n+'" '+(n===30?'selected':'')+'>'+n+'×</option>').join('')+'</select><b id=prTime></b></div><input type=range id=prSeek aria-label="同步比赛时间" min=0 max="'+end+'" step=any value=0><div class=duo>'+['历史','模拟'].map((title,i)=>'<section><h3>'+title+'<small id=prLap'+i+'></small></h3><canvas id=prMap'+i+'></canvas><div id=prStint'+i+'></div><div id=prRank'+i+'></div></section>').join('')+'</div><p>共用比赛时钟。地图按每圈用时沿赛道插值，途中排名按完成圈数和圈内进度估算。停表时间计入该圈，最终排名按结算和罚时显示。</p>')
+ const dlg=studio('双屏回放　/　'+D.title,'<div class=tools><select id=prRound aria-label="回放分站">'+calendar.map(e=>'<option value="'+e.key+'" '+(e.key===D.key?'selected':'')+'>R'+e.round+' '+e.name+'</option>').join('')+'</select><select id=prDriver aria-label="跟随车手">'+sides[0].map(c=>'<option '+(c.id===follow?'selected':'')+'>'+c.id+'</option>').join('')+'</select><button id=prSingle>只看模拟</button><button id=prPlay class=hot>▶ 播放</button><select id=prSpeed aria-label="回放倍速">'+[1,5,10,30,60,120].map(n=>'<option value="'+n+'" '+(n===30?'selected':'')+'>'+n+'×</option>').join('')+'</select><b id=prTime></b></div><input type=range id=prSeek aria-label="同步比赛时间" min=0 max="'+end+'" step=any value=0><div id=prGain class=brief></div><div class=duo>'+['历史','模拟'].map((title,i)=>'<section><h3>'+title+'<small id=prLap'+i+'></small></h3><canvas id=prMap'+i+'></canvas><div id=prStint'+i+'></div><div id=prRank'+i+'></div></section>').join('')+'</div><p>共用比赛时钟。地图按每圈用时沿赛道插值，途中排名按完成圈数和圈内进度估算。停表时间计入该圈，最终排名按结算和罚时显示。</p>')
  let t=0,playing=false,last=performance.now(),frame
  const track=D.track,xs=track.map(p=>p[1]),ys=track.map(p=>p[2]),x0=Math.min(...xs),y0=Math.min(...ys),dx=Math.max(...xs)-x0,dy=Math.max(...ys)-y0
  function draw(i,rows){
@@ -26,6 +26,10 @@ function parallel(D,cfg,bonus,saved,onSelect){
  }
  function paint(){
   $('prTime').textContent=new Date(1000*t).toISOString().slice(11,19);$('prSeek').value=t
+  const id=$('prDriver').value,actual=byName[id].end,other=sim.rows.find(c=>c.id===id).ends
+  const lap=Math.min(actual.findLastIndex(x=>x<=t),other.findLastIndex(x=>x<=t))
+  const gain=n=>actual[n]-other[n],fmt=x=>(x>=0?'快 ':'慢 ')+Math.abs(x).toFixed(2)+' 秒'
+  $('prGain').textContent=lap>0?id+' · 同圈对比 L'+lap+'　模拟本圈'+fmt(gain(lap)-gain(lap-1))+'　累计'+fmt(gain(lap))+'（不含赛后罚时）':'双方完成首圈后显示同圈用时差'
   sides.forEach((entries,i)=>{
    const rows=entries.map(c=>{
     const n=c.ends.findLastIndex(x=>x<=t),done=n===c.ends.length-1

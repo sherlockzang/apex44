@@ -19,8 +19,8 @@ function installUniverse(pause){
  async function getRace(r){
   if(memo.has(r.key))return memo.get(r.key)
   let D,bonus={}
-  if(typeof blobs!=='undefined'){
-   const bytes=Uint8Array.from(atob(blobs[r.key]),c=>c.charCodeAt(0))
+  if(globalThis.packs?.[r.key]){
+   const bytes=Uint8Array.from(atob(packs[r.key]),c=>c.charCodeAt(0))
    D=JSON.parse(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text())
    for(let [id,,,,s] of r.results)bonus[id]=s
   }else{
@@ -37,7 +37,47 @@ function installUniverse(pause){
   setMsg(unavailable?'浏览器无法保存，请保留当前页面。':'设置已修改 · 请重新推演')
   $('mvReport').disabled=true;$('mvReplay').disabled=true
  }
+ let simple=!expert
+ $('mvLevel').onclick=()=>{simple=!simple;section='edit';draw()}
+ function guided(){
+  const c=cfg(),active=ids.filter(id=>c.drivers[id].mode!=='hist')
+  const custom=Object.values(c.races).filter(r=>Object.keys(r.drivers||{}).length||r.zones?.length).length
+  const restored=ids.filter(id=>c.drivers[id].finish==='restore').length
+  const extras=ids.filter(id=>c.drivers[id].priority||c.drivers[id].clean).length
+  const type=active.length===0?'hist':active.length===1&&c.drivers[active[0]].mode==='god'?'one':active.length===ids.length&&active.every(id=>c.drivers[id].mode==='god')?'all':'other'
+  if(type==='one')focus=active[0]
+  const preset={hist:'按历史策略',one:'只优化一位车手',all:'优化所有车手'}
+  if(type==='other')preset.other='保留专家策略组合'
+  content.innerHTML='<div class=brief><strong>这次想改变什么？</strong><label>策略范围'+choose(preset,type,'id=quickType')+'</label>'+
+   (type==='one'?'<label>目标车手'+choose(Object.fromEntries(ids.map(id=>[id,id+' · '+people[id][0]])),focus,'id=quickWho')+'</label>':'')+
+   '<p>'+(type==='one'?focus+' 预知天气和旗况，搜索进站与轮胎组合。其余车手沿用历史策略。':type==='all'?'所有车手都预知全程赛况并搜索策略。':type==='hist'?'以原始比赛策略为基准。':'已启用 '+active.length+' 位车手的自定策略。')+'</p>'+
+   '<label><input id=quickDuel type=checkbox '+(c.duel?'checked':'')+'> 考虑车流与超车影响</label>'+
+   '<p>23 场正赛 · 6 场冲刺积分沿用历史 · '+(restored?restored+' 人尝试恢复完赛':'默认保留历史退赛')+'</p>'+
+   (custom||extras?'<strong>仍生效的专家设置 · '+custom+' 站单独干预，'+extras+' 人有慢停修正或队内优先。单站优先。</strong>':'')+
+   '<p>需要手动进站、恢复完赛或更改天气？打开专家设置。</p></div>'
+  const apply=(mode,id)=>{
+   if(current().result&&!confirm('修改会清除当前模拟结果。需要保留时请先复制设置。继续？'))return draw()
+   focus=id
+   for(const who of ids)c.drivers[who].mode=mode==='all'||mode==='one'&&who===focus?'god':'hist'
+   changed();draw()
+  }
+  $('quickType').onchange=e=>apply(e.target.value,focus)
+  if($('quickWho'))$('quickWho').onchange=e=>apply('one',e.target.value)
+  $('quickDuel').onchange=e=>{
+   if(current().result&&!confirm('更改后需要重新推演，继续？'))return draw()
+   c.duel=e.target.checked;changed()
+  }
+ }
  function draw(){
+  const brief=simple&&section==='edit'
+  $('mv').classList.toggle('shortcut',brief)
+  $('mvLevel').textContent=brief?'专家设置':'引导设置'
+  $('mvLevel').hidden=section!=='edit'
+  $('mvReplay').hidden=section!=='report'
+  $('mvRun').hidden=section!=='edit'
+  $('files').open=false
+  $('mvTabs').style.display=brief&&current().result?'flex':''
+  $('mvTabs').hidden=brief&&!current().result
   const u=current()
   $('mvSlot').innerHTML=opts(Object.fromEntries(db.items.map((x,i)=>[i,x.name])),db.slot)
   $('mvName').value=u.name
@@ -46,7 +86,7 @@ function installUniverse(pause){
   $('mvTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.section===section))
   setMsg(issue||(unavailable?'存储空间不足，当前更改仅在本页有效。':u.result&&u.result.version!==2?'旧版存档 · 重新推演后可回放':u.result?'已完成 23 场正赛 · 6 场冲刺赛积分沿用历史':'调整车手策略，或直接按历史跑完整季。'))
   issue=''
-  if(section==='edit')editor()
+  if(section==='edit')brief?guided():editor()
   if(section==='report')report()
   if(section==='compare')compare()
  }
@@ -172,6 +212,25 @@ function installUniverse(pause){
    content.innerHTML+=chase(list)+'<p>点车手查看逐站变化。冠军占比来自 500 次逐圈抽样，保留策略和退赛名单。胜场和领奖台仅计正赛。</p>'+
     table('模拟排名|'+(view==='wdc'?'车手':'车队')+'|原排名|原积分|模拟积分|变化|胜场|领奖台|冠军占比',list.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+(view==='wdc'?'<button data-focus="'+x.id+'">'+x.id+'</button>':x.id)+'</td><td>'+x.baseRank+'</td><td>'+x.base+'</td><td><b>'+x.score+'</b></td><td>'+delta(x.score-x.base)+'</td><td>'+x.wins+'</td><td>'+x.podium+'</td><td>'+(x.odds/5).toFixed(1)+'%</td></tr>').join(''))
   }
+  if(view==='driver'&&d){
+   const changes=races.flatMap((race,i)=>{
+    const r=race.rows.find(q=>q.id===focus)
+    return r&&r.delta?[{r,i}]:[]
+   }).sort((a,b)=>Math.abs(b.r.delta)-Math.abs(a.r.delta))
+   const summary=document.createElement('div')
+   summary.className='brief'
+   summary.innerHTML='<strong>积分变化最大分站</strong>　'+(changes.slice(0,3).map(({r,i})=>'<button data-detail="'+i+'">'+raceList[i+1]+' '+(r.delta>0?'+':'')+r.delta+' 分</button>').join(' ' )||'各站积分不变')+'<p>点击分站核对进站、车流损失和退赛。模拟差值无法单独证明某次决策导致失分。</p>'
+   content.querySelector('.mvtrend').after(summary)
+  }
+  if(view==='race'){
+   const row=races[raceIndex].rows.find(q=>q.id===focus)
+   if(row){
+    const note=document.createElement('div')
+    note.className='brief'
+    note.textContent=focus+' · '+plan(row.history)+' → '+plan(row.plan)+' · 模拟车流损失 '+row.traffic.toFixed(2)+' 秒 · '+(row.status||'完赛')+' · 积分变化 '+row.delta+'。点击回放本站核对具体圈次。'
+    content.querySelector('.mvbar').after(note)
+   }
+  }
   $('mvView').onchange=e=>{view=e.target.value;report()}
   if($('mvFocus'))$('mvFocus').onchange=e=>{focus=e.target.value;report()}
   if($('mvPick'))$('mvPick').onchange=e=>{raceIndex=e.target.value-1;report()}
@@ -195,9 +254,19 @@ function installUniverse(pause){
     return '<tr><td><button data-slot="'+i+'">'+esc(u.name)+'</button></td><td>'+a[0].id+'</td><td>'+b[0].id+'</td><td>'+(a.indexOf(d)+1)+'</td><td>'+d.score+'</td><td>'+delta(d.score-d.base)+'</td><td>'+d.wins+'</td><td>'+d.podium+'</td></tr>'
    }).join(''))
   $('mvFocus').onchange=e=>{focus=e.target.value;compare()}
+  const eligible=db.items.filter(s=>s.result)
+  if(eligible.length>=2){
+   const rows=calendar.map((r,i)=>[r.name,...eligible.map(s=>{
+    const a=s.result.races[i]?.rows.find(x=>x.id===focus)
+    return a?delta(a.delta):'—'
+   })])
+   content.insertAdjacentHTML('beforeend','<p>'+focus+' 各站相对历史积分变化 · 要单独评估车流影响，请复制同一方案后仅切换全场互动。</p>'+sheet(['分站',...eligible.map(s=>esc(s.name).replaceAll('|','／')+(s.cfg.duel?' · 互动':' · 独立'))].join('|'),rows))
+  }
   content.querySelectorAll('[data-slot]').forEach(b=>b.onclick=()=>{db.slot=+b.dataset.slot;section='report';save();draw()})
  }
  function lock(on){
+  $('busyHint').hidden=!on
+  $('busyHint').textContent=current().name+' · 停止后保留已读取的数据和原有完整结果。'
   busy=on;$('mvControls').inert=on;$('mvCancel').hidden=!on;$('mvProgress').hidden=!on
   $('mvProgress').value=0
  }
@@ -234,7 +303,8 @@ function installUniverse(pause){
    const lists=await compute({races})
    if(job!==token)return
    for(const race of races)for(const r of race.rows){delete r.noise;delete r.risk}
-   current().result={races,lists,version:2};save();section='report';view='wdc';draw()
+   const optimized=ids.filter(id=>cfg().drivers[id].mode!=='hist');if(optimized.length===1)focus=optimized[0]
+   current().result={races,lists,version:2};save();section='report';view=ids.filter(id=>cfg().drivers[id].mode!=='hist').length===1?'driver':'wdc';draw()
   }catch(e){if(job===token)setMsg('中断于 R'+(races.length+1)+' · '+e.message+' · 可再次运行')}
   finally{URL.revokeObjectURL(url);if(job===token){worker?.terminate();lock(false)}}
  }
@@ -245,7 +315,7 @@ function installUniverse(pause){
   try{
    const {D,bonus}=await getRace(r)
    if(job!==token)return
-   parallel(D,cfg(),bonus,current().result.races[idx],playRace)
+   parallel(D,cfg(),bonus,current().result.races[idx],playRace,focus)
    raceIndex=idx;setMsg('已核对完赛用时与名次')
   }catch(e){setMsg('无法回放 · '+e.message)}
   finally{if(job===token)lock(false)}
@@ -265,7 +335,7 @@ function installUniverse(pause){
  }
  $('mvDelete').onclick=()=>{if(confirm('删除「'+current().name+'」及其模拟结果？')){db.items.splice(db.slot,1);if(!db.items.length)db.items.push(fresh());db.slot=0;round=0;section='edit';save();draw()}}
  $('mvTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{section=b.dataset.section;draw()})
- $('universeBtn').onclick=()=>{pause();$('mv').showModal();if(!busy)draw()}
+ $('universeBtn').onclick=()=>{pause();simple=!expert;$('mv').showModal();if(!busy)draw()}
  $('mv').oncancel=e=>{if(busy)e.preventDefault()}
  $('mvClose').onclick=()=>{if(busy){setMsg('当前正在计算。请先点击停止，或等待完成。');return}$('mv').close()}
 }
