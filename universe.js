@@ -27,22 +27,24 @@ function installUniverse(pause){
    D=window.apex.D.key===r.key?structuredClone(window.apex.D):await readRace(r.key,true)
    if(r.sprint)for(const s of await session('session_result',r.sprint))bonus[D.roster[s.driver_number]?.name]=s.points||0
   }
-  for(const c of D.cars)for(const k of ['gap','pos','xy','seg'])delete c[k]
-  delete D.weather;delete D.flags;delete D.track
+  for(const c of D.cars){c.grid=c.pos?.[0]?.[1];for(const k of ['gap','pos','xy','seg'])delete c[k]}
+  delete D.weather;delete D.flags
+  Object.assign(D,{stock:insights[r.key].stock,passing:insights[r.key].passing})
   const item={D,bonus};memo.set(r.key,item);return item
  }
  function changed(){
   delete current().result;save()
   setMsg(unavailable?'浏览器无法保存，请保留当前页面。':'设置已修改 · 请重新推演')
-  $('mvReport').disabled=true
+  $('mvReport').disabled=true;$('mvReplay').disabled=true
  }
  function draw(){
   const u=current()
   $('mvSlot').innerHTML=opts(Object.fromEntries(db.items.map((x,i)=>[i,x.name])),db.slot)
   $('mvName').value=u.name
   $('mvReport').disabled=!u.result
+  $('mvReplay').disabled=!u.result||u.result.version!==2
   $('mvTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.section===section))
-  setMsg(issue||(unavailable?'存储空间不足，当前更改仅在本页有效。':u.result?'已完成 23 场正赛 · 6 场冲刺赛积分沿用历史':'调整车手策略，或直接按历史跑完整季。'))
+  setMsg(issue||(unavailable?'存储空间不足，当前更改仅在本页有效。':u.result&&u.result.version!==2?'旧版存档 · 重新推演后可回放':u.result?'已完成 23 场正赛 · 6 场冲刺赛积分沿用历史':'调整车手策略，或直接按历史跑完整季。'))
   issue=''
   if(section==='edit')editor()
   if(section==='report')report()
@@ -61,7 +63,7 @@ function installUniverse(pause){
    choose(modeMap,'god','id=mvAll aria-label="统一策略"')+button('mvApply','应用至全员')+
    button('mvRecover',r?'本站全员完赛':'全季恢复退赛')+(r?button('mvReset','清除本站干预'):'')+
    '<label><input type=checkbox id=mvDuel '+(cfg().duel?'checked':'')+'> 全场互动</label></div>'+
-   '<p>'+(r?'本站 '+d.total+' 圈。正数加时，负数减时。手动输入进站圈和配方，如 15H 38M，留空表示不进站。':'单站设置优先。选择具体分站可编辑进站、退赛、罚时、车损、天气和旗况。恢复完赛包含 DNS 和未分类。')+'</p>'+
+   '<p>'+(r?'本站 '+d.total+' 圈。正数加时，负数减时。手动输入进站圈和配方，如 15H 38M，留空表示不进站，干地完赛须使用两种配方。':'单站设置优先。选择具体分站可编辑进站、退赛、罚时、车损、天气和旗况。恢复完赛包含 DNS 和未分类。')+'</p>'+
    (r?zoneEditor(local,d):'')+
    table('车手|'+(r?'车队':'姓名')+'|'+(r?'历史结果|':'')+'策略|退赛处理|'+(r?'进站计划 / 退赛圈|加减秒数|车损秒/圈|':'')+'修正慢停|队内优先',
     list.map(id=>{
@@ -69,7 +71,7 @@ function installUniverse(pause){
      const attr=k=>'data-field="'+k+'" aria-label="'+id+' '+k+'"'
      const mk=(k,txt)=>'<input type=checkbox '+attr(k)+' '+((o[k]??parent[k])?'checked':'')+' title="'+txt+'">'
      return '<tr data-driver="'+id+'"><td><b>'+id+'</b></td><td>'+esc(c?.team||people[id][0])+'</td>'+
-      (r?'<td>'+(c.dns?'DNS':c.dnf?'DNF L'+(c.end.length-1):pos(c.rank))+'</td>':'')+
+      (r?'<td>'+(c.dns?'DNS':c.dnf?'DNF L'+(c.end.length-1):pos(c.rank))+'<br><small>估 S'+d.stock[id].S+' M'+d.stock[id].M+' H'+d.stock[id].H+'</small></td>':'')+
       '<td>'+choose(r?{...modeOptions,inherit:'沿用 · '+modes[parent.mode]}:modeMap,o.mode||'inherit',attr('mode'))+'</td><td>'+
       choose(r?{...outOptions,inherit:'沿用 · '+finish[parent.finish]}:restoreMap,o.finish||'inherit',attr('finish'))+'</td>'+
       (r?'<td>'+(m==='manual'?'<input type=text placeholder="15H 38M" '+attr('plan')+' value="'+(o.plan||[]).map(x=>x.join('')).join(' ')+'">':'')+
@@ -167,7 +169,7 @@ function installUniverse(pause){
     '<tr><td>'+pos(r.rank)+'</td><td><button data-focus="'+r.id+'">'+r.id+'</button></td><td>'+pos(r.actual)+'</td><td>'+r.score+'</td><td>'+delta(r.delta)+'</td><td>'+modes[r.mode]+'</td><td>'+r.first+'</td><td>'+plan(r.plan)+'</td><td>'+(r.restore?'估算 '+r.missing+' 圈':r.out?'—':(r.elapsed-r.actualTime).toFixed(2)+' s')+'</td><td>'+r.status+'</td><td>'+r.traffic.toFixed(2)+' s</td></tr>').join(''))
   }else{
    const list=lists[view==='wdc'?0:1]
-   content.innerHTML+=chase(list)+'<p>点车手查看逐站变化。冠军占比来自 500 次用时扰动，未改变策略或退赛名单。胜场和领奖台仅计正赛。</p>'+
+   content.innerHTML+=chase(list)+'<p>点车手查看逐站变化。冠军占比来自 500 次逐圈抽样，保留策略和退赛名单。胜场和领奖台仅计正赛。</p>'+
     table('模拟排名|'+(view==='wdc'?'车手':'车队')+'|原排名|原积分|模拟积分|变化|胜场|领奖台|冠军占比',list.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+(view==='wdc'?'<button data-focus="'+x.id+'">'+x.id+'</button>':x.id)+'</td><td>'+x.baseRank+'</td><td>'+x.base+'</td><td><b>'+x.score+'</b></td><td>'+delta(x.score-x.base)+'</td><td>'+x.wins+'</td><td>'+x.podium+'</td><td>'+(x.odds/5).toFixed(1)+'%</td></tr>').join(''))
   }
   $('mvView').onchange=e=>{view=e.target.value;report()}
@@ -175,6 +177,10 @@ function installUniverse(pause){
   if($('mvPick'))$('mvPick').onchange=e=>{raceIndex=e.target.value-1;report()}
   content.querySelectorAll('[data-focus]').forEach(b=>b.onclick=()=>{focus=b.dataset.focus;view='driver';report()})
   content.querySelectorAll('[data-detail]').forEach(b=>b.onclick=()=>{raceIndex=+b.dataset.detail;view='race';report()})
+  if(view==='race'){
+   const b=document.createElement('button');b.textContent='回放本站';b.onclick=()=>playRace(raceIndex)
+   $('mvExport').before(b)
+  }
   $('mvExport').onclick=()=>{
    const csv=['series,rank,entry,historical,simulated,delta,wins,podiums,champion_share']
    lists.forEach((l,j)=>l.forEach((x,i)=>csv.push([j?'WCC':'WDC',i+1,x.id,x.base,x.score,x.score-x.base,x.wins,x.podium,x.odds/500].join(','))))
@@ -209,7 +215,7 @@ function installUniverse(pause){
   setMsg(n?'单站覆盖优先于全季设置。':'全季默认设置')
  }
  async function simulate(){
-  const job=++token,settings=structuredClone(cfg()),races=[]
+  const job=++token,settings={...structuredClone(cfg()),sample:true},races=[]
   lock(true)
   const source=runUniverse.toString()+'\n'+seasonReport.toString()+'\nonmessage=e=>{const {D,bonus,settings,races}=e.data;postMessage(races?seasonReport(races):runUniverse(D,settings,bonus))}'
   const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}))
@@ -224,14 +230,31 @@ function installUniverse(pause){
     if(job!==token)return
     $('mvProgress').value=r.round
    }
-   setMsg('汇总积分 · 500 次用时扰动')
+   setMsg('汇总积分 · 500 次逐圈抽样')
    const lists=await compute({races})
    if(job!==token)return
-   current().result={races,lists};save();section='report';view='wdc';draw()
+   for(const race of races)for(const r of race.rows){delete r.noise;delete r.risk}
+   current().result={races,lists,version:2};save();section='report';view='wdc';draw()
   }catch(e){if(job===token)setMsg('中断于 R'+(races.length+1)+' · '+e.message+' · 可再次运行')}
   finally{URL.revokeObjectURL(url);if(job===token){worker?.terminate();lock(false)}}
  }
  $('mvCancel').onclick=()=>{token++;cancelPending?.(Error('cancelled'));worker?.terminate();lock(false);draw();setMsg('已停止 · 保留之前的完整结果')}
+ async function playRace(idx){
+  const r=calendar[idx],job=++token
+  lock(true);setMsg('重建 '+r.name+' 的逐圈计时…')
+  try{
+   const {D,bonus}=await getRace(r)
+   if(job!==token)return
+   parallel(D,cfg(),bonus,current().result.races[idx],playRace)
+   raceIndex=idx;setMsg('已核对完赛用时与名次')
+  }catch(e){setMsg('无法回放 · '+e.message)}
+  finally{if(job===token)lock(false)}
+ }
+ $('mvReplay').onclick=()=>playRace(view==='race'?raceIndex:Math.max(0,round?round-1:calendar.findIndex(e=>e.key===window.apex.D.key)))
+ scenarioTransfer({current,msg:setMsg,append(item){
+  if(busy||db.items.length>=8)return setMsg('请先停止推演并确保有空余存档。')
+  db.items.push(item);db.slot=db.items.length-1;section='edit';round=0;save();draw()
+ }})
  $('mvRun').onclick=simulate
  $('mvSlot').onchange=e=>{db.slot=+e.target.value;round=0;section=current().result?'report':'edit';save();draw()}
  $('mvName').onchange=e=>{current().name=e.target.value.trim()||'赛季 '+(db.slot+1);save();draw()}

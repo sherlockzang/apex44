@@ -190,3 +190,40 @@ dialog::backdrop{background:var(--glass)}dialog p,#guide p,.storageNote,.rcRow s
 #mv .mvtrend{max-width:690px;margin:auto}
 #mvControls[inert]{opacity:.55}
 @media(max-width:760px){#mv{padding:14px 10px}#mv h2{font-size:16px}#mv :is(select,input,button){font-size:12px;padding:6px}#mv .mvbar{gap:6px}#mv .tabs{gap:3px}}
+#studio{width:min(1220px,97vw);height:min(940px,95dvh);max-width:97vw;max-height:95dvh;padding:0 20px 20px;overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--rule)}
+#studio>div:first-child{position:sticky;top:0;background:var(--panel);padding:16px 0;z-index:4;border-bottom:1px solid var(--rule)}
+#studioTitle{font-size:17px}#studio p,#liveLine{color:var(--soft);line-height:1.65}
+.tools,.summary2{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+#studio :is(button,select),#trackSheet button,#mv .mvbar button{padding:7px 10px;font-size:13px}
+#studio .hot,#mvReplay:not(:disabled){background:var(--ink);color:var(--panel)}
+#mv .mvbar input#mvName{flex:0 1 130px}
+#mv button#mvRun{background:var(--action);color:white}
+.summary2{justify-content:space-between;background:var(--sub);padding:16px}
+.pan{overflow:auto}.pan table{border-collapse:collapse;white-space:nowrap;width:100%}
+.pan :is(th,td){text-align:right;padding:9px 12px;border-bottom:1px solid var(--rule);font:13px var(--digits)}
+.pan th{color:var(--soft);background:var(--sub);font-family:var(--mainfont)}
+.pan tr>:first-child{text-align:left;position:sticky;left:0;background:var(--panel)}
+.pan tr:hover td{background:var(--sub)}
+.trend{width:100%;display:block;max-height:57vh}.trend text{font:12px var(--digits);fill:var(--soft)}
+.stints{display:flex;gap:1px;align-items:center;margin:5px 0}.stints b{width:9%}
+.compound{font:12px var(--digits);font-weight:bold;text-align:center;color:#111;height:24px;line-height:24px;overflow:hidden;white-space:nowrap}
+.cS{background:#ff675d}.cH{background:#d7d8dd}.cM{background:#ffce4f}.cI{background:#60ca88}.cW{background:#71a8fd}
+#studio .bullet{display:grid;width:100%;grid-template-columns:60px 80px 1fr;border:0;border-bottom:1px solid var(--rule);text-align:left;align-items:center;padding:12px}
+#trackSheet #timingMore{display:block;width:100%;margin:10px 0}#liveLine{display:block;font-size:12px;margin-top:6px}
+#prSeek,#storeProgress{width:100%;accent-color:var(--accent)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);margin-top:15px}
+.duo.single{display:block}.duo.single section:first-child{display:none}.duo section{padding:0 10px;background:var(--panel)}.duo h3{padding:0}
+.duo canvas{display:block;width:100%;height:clamp(200px,31vh,400px);background:var(--map)}
+.duo [id^=prStint]{padding:10px 0;color:var(--soft);min-height:38px}
+#studio .duo button{display:grid;width:100%;grid-template-columns:12% 22% 22% 20% 24%;text-align:center;border:none;border-top:1px solid var(--rule);font:13px var(--digits);padding:7px 0}
+#studio .duo button.chosen{color:var(--accent);background:var(--accentSoft)}
+#worknav{gap:12px}#more #dataHub{background:transparent;border:0;font-size:12px}
+@media(max-width:1300px){body header{flex-wrap:wrap;height:auto;min-height:58px;gap:10px;padding:6px 12px}#worknav{height:36px}#meet{margin-left:auto}}
+@media(max-width:850px){#worknav{gap:6px}#worknav button,#worknav button:first-child{padding:0;font-size:11px}#meet{margin:0}#studio{padding-inline:10px}.tools{gap:5px}.duo section{padding:0 2px}.duo canvas{height:160px}.duo h3,.duo small,.duo [id^=prStint],#studio .duo button{font-size:10px}.duo [id^=prStint]{height:52px}#studio .bullet{grid-template-columns:37px 56px 1fr;padding-inline:2px}#studio :is(button,select){font-size:12px;padding:6px 7px}.trend{min-width:625px}#report,#timingBox{overflow:auto}#more button{padding:3px!important;font-size:10px!important}}
+@media(max-width:400px){#worknav{gap:4px}#worknav button,#worknav button:first-child{font-size:10px}}
+#studio .duo canvas{position:static}
+#studio button.hot,#mv #mvReplay:not(:disabled){background:var(--ink)!important;color:var(--panel)!important}
+#studio button,#mvReplay{transition:none}
+#studio #prSeek{cursor:ew-resize}
+#studio .duo h3 small{color:var(--soft);font-size:12px}
+@media(max-width:520px){#studio .duo h3 small{font-size:9px}}

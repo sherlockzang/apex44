@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>APEX 44 · Race Strategy</title>
-<link rel="stylesheet" href="style.css?v=6cc7aab8eb"><body><div id=load>APEX 44　·　载入分站…</div><div id=app>
-<header><div id=brand>APEX<i>44</i></div><nav id=worknav><button id=watch>纯观赛</button><button id=strategy class=here>策略台</button><button id=labBtn>策略实验室</button><button id=champBtn>积分榜</button><button id=universeBtn>平行宇宙</button></nav><div id=meet><select id=year aria-label="赛季"></select><select id=round aria-label="分站"></select><small id=cityTag></small></div><div id=more><button id=tourBtn>导引</button><button id=modelBtn>模型与回测</button><button id=theme></button></div></header>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="style.css?v=63cfb358de"><body><div id=load>APEX 44　·　载入分站…</div><div id=app>
+<header><div id=brand>APEX<i>44</i></div><nav id=worknav><button id=watch>纯观赛</button><button id=strategy class=here>策略台</button><button id=labBtn>实验室</button><button id=analytics>分析中心</button><button id=champBtn>积分榜</button><button id=universeBtn>平行宇宙</button></nav><div id=meet><select id=year aria-label="赛季"></select><select id=round aria-label="分站"></select><small id=cityTag></small></div><div id=more><button id=dataHub>离线</button><button id=tourBtn>导引</button><button id=modelBtn>模型与回测</button><button id=theme></button></div></header>
 <main class=grid>
 <section id=tower><h3>车手排名 <small id=timingTitle>历史</small></h3><div class="row head"><span>位</span><span>车手</span><span id=gapMode title="切换领先差距和前车差距">距领先 ⇄</span><span onclick="document.getElementById('gapMode').click()" style="cursor:pointer">距前车 ⇄</span><span>胎龄</span></div><div id=list></div></section>
 <div class=center><section class=map>
@@ -14,11 +14,11 @@
 <svg id=car viewBox="0 0 340 82"><defs><linearGradient id=bodywork x2="0" y2="1"><stop stop-color="#e6ecf3"/><stop offset=".4" stop-color="#515c68"/><stop offset=".56" stop-color="#222c37"/><stop offset="1" stop-color="#060a0e"/></linearGradient><g id=wheel><circle r="25" fill="#080a0c" stroke="#37404b"/><circle r="21.5" fill="none" stroke="var(--ty)" stroke-width="2" stroke-dasharray="32 3"/><circle r="16" fill="#22262b" stroke="#68707b"/><circle r="13" fill="#101318"/><circle r="6" fill="#343941"/><circle r="2"/></g></defs>
 <ellipse cx="168" cy="77" rx="161" ry="4" fill="#07090b"/><path fill="#090d11" stroke="#535e69" d="M9 12H44L38 41H16Z M18 40H29L47 67H35Z M50 58L280 58 330 72 332 77H250L235 73H63Z"/><path fill="url(#bodywork)" stroke="#697585" d="M36 49L83 37 126 13H145L161 35 181 37 197 30 215 40 307 55 321 67 240 58 213 70H62Z"/><path fill="currentColor" d="M67 48Q110 32 151 38L210 44 186 53 100 56Z M75 67L183 62 210 48 229 50 194 69H76ZM12 15H43L42 20H14ZM300 58L325 64 327 70 307 68Z"/><path fill="#070b10" d="M88 53L148 44 171 45 165 51 145 55ZM132 15H145L154 31 132 27Z"/><path stroke="#abb3bd" fill="none" stroke-width="3" d="M154 32Q170 19 195 24L201 36M181 24L186 35"/><path fill="currentColor" d="M160 34Q161 16 174 23L178 34Z"/><use href="#wheel" x="58" y="52"/><use href="#wheel" x="269" y="52"/><text id=badge x=113 y=35 font-size=12 font-weight=900 font-style=italic fill="white"></text></svg>
 <div class=spread><small id=current></small><small id=stops></small></div><div id=bars></div><div id=history></div></div>
-<div id=trackSheet class=watchOnly><strong>最近圈速</strong><div id=paceList></div><strong>比赛节点</strong><div id=moments></div><div class=spread><button id=again>回到起点</button><button id=fullscreen>全屏切换</button></div><button id=takeover>从当前圈接管 →</button></div><div class="pad form"><div class=spread><label id=pitlabel>进站圈</label><button id=editPlan class=link>多停计划 ›</button></div>
+<div id=trackSheet class=watchOnly><strong>最近圈速</strong><div id=paceList></div><label><input type=checkbox id=blind checked> 防剧透</label><span id=liveLine></span><button id=timingMore>文字直播 · 排名与轮胎图</button><strong>比赛节点</strong><div id=moments></div><div class=spread><button id=again>回到起点</button><button id=fullscreen>全屏切换</button></div><button id=takeover>从当前圈接管 →</button></div><div class="pad form"><div class=spread><label id=pitlabel>进站圈</label><button id=editPlan class=link>多停计划 ›</button></div>
 <div class=step><button id=minus>−</button><output id=pitlap></output><button id=plus>＋</button></div>
 <div class="spread quick"><label>换上轮胎</label><small id=compound></small></div><div id=rubber></div>
 <select id=mode aria-label="后续进站安排"><option value=keep>后续按历史进站</option><option value=end>这次换胎跑到终点</option></select><div id=plan aria-live=polite></div>
-<button id=go>运行模拟　→</button></div>
+<small id=tyreNote hidden style="color:var(--accent)"></small><button id=go>运行模拟　→</button></div>
 <div class=result id=result></div>
 <details id=advanced><summary id=advLabel>更多设置 · 天气 / 赛会 / 耗时</summary>
 <button id=sky>天气与燃油</button><button id=raceBtn>赛会控制</button><div class="spread quick"><label for=delay>本次进站额外秒数</label><input type=number id=delay min=-5 max=15 step=.1 value=0></div><small id=past></small></details><div id=strategyNote>点排名切换车手。回放跳圈或换车会重置当前方案。</div></section></main><footer id=footer><span>APEX 44　 /　独立非官方项目</span><span>数据来自 <a href="https://openf1.org/" target="_blank" rel="noopener">OpenF1 ↗</a>　 ·　存档保存在本机</span></footer>
@@ -31,7 +31,7 @@
 <div class="spread wrap"><div class="flex tabs"><button id=optTab>搜索策略</button><button id=bookTab>方案库</button></div><button id=undoLab class=link>↶ 撤销上次操作</button></div>
 <div id=optArea><p>搜索下一停的圈数和配方。后续进站、天气及赛会事件保持当前设置。颜色越绿，预计用时越短。点任意格载入并模拟。</p>
 <div id=best></div><div class=tableWrap id=matrix></div>
-<p>以相同事件、天气与载油下的当前方案为基准。搜索使用事后数据，未限制轮胎库存、强制进站和配方规则。结果用于比较假设。</p></div>
+<p>以相同事件、天气与载油下的当前方案为基准。搜索使用事后数据，跳过估算库存不足或不符合干地双配方的方案。结果用于比较假设。</p></div>
 <div id=bookArea hidden><p>同站同车手可直接比较。不同天气或事件也会影响总用时。载入其他分站会切换比赛。</p><div class="flex wrap"><select id=filterBook><option value=local>本站 · 当前车手</option><option value=all>全部方案</option></select></div><div id=book></div></div>
 <small class=storageNote></small>
 </dialog>
@@ -39,13 +39,13 @@
 <div class=spread><h2>平行宇宙　<small>2026 / MULTIVERSE</small></h2><button id=mvClose>关闭 ×</button></div>
 <div class=mvbar><span id=mvInfo role=status></span><progress id=mvProgress value=0 max=23 hidden></progress><button id=mvCancel hidden>停止</button></div>
 <div id=mvControls>
-<div class=mvbar><select id=mvSlot aria-label="存档"></select><input type=text id=mvName maxlength=24 aria-label="重命名"><button id=mvNew>新建</button><button id=mvCopy>复制设置</button><button id=mvDelete>删除</button><button class=primary id=mvRun>推演整个赛季 →</button></div>
+<div class=mvbar><select id=mvSlot aria-label="存档"></select><input type=text id=mvName maxlength=24 aria-label="重命名"><button id=mvNew>新建</button><button id=mvCopy>复制设置</button><button id=mvBackup>导出</button><button id=mvImport>导入</button><input type=file accept=".json" hidden id=mvFile><button id=mvShare>分享</button><button id=mvDelete>删除</button><button id=mvReplay>双屏回放</button><button class=primary id=mvRun>推演整个赛季 →</button></div>
 <div class=tabs id=mvTabs><button data-section=edit>赛季设置</button><button data-section=report id=mvReport>模拟结果</button><button data-section=compare>存档对比</button></div>
 <div id=mvBody></div>
 <details><summary>策略、退赛估算与积分规则</summary>
-<p>历史沿用原策略。AI 工程师用当圈干湿、旗况和预设胎寿决策，评估仍依赖历史计时。上帝视角预知全程条件，动态规划搜索最多 6 段，保留起步胎，干胎每款假设可用 2 套，半雨胎 4 套、全雨胎 3 套，干地完赛至少两款。库存是估计，手动模式允许自由假设。全场互动先推演车群，再根据预计出站车流重新规划一次，按圈近似跟车、超车和队内让车。未求解完整博弈均衡。关闭时各自独立估算用时。</p>
+<p>历史沿用原策略。AI 工程师用当圈干湿、旗况和预设胎寿决策，评估仍依赖历史计时。上帝视角预知全程条件，动态规划搜索最多 6 段，保留起步胎，用周末练习和排位等正赛前新胎记录扣减初始假设配额，干胎每款估计可用 1–2 套，半雨胎 4 套、全雨胎 3 套，干地完赛至少两款。库存是估计，手动模式检查完赛用胎和估算库存。全场互动先推演车群，按预计出站车流反复规划至方案稳定或达到 5 轮，按圈近似跟车、超车和队内让车。未求解完整博弈均衡。关闭时各自独立估算用时。</p>
 <p>默认保留退赛、未发车和套圈。恢复完赛按当圈车群中位圈速和个人相对节奏补跑，样本不足时参考队友。历史模式补跑部分按简化胎寿安排换胎。未自动识别事故、故障或原罚时，可单站修正用时。修正慢停会扣除高于进站基准的部分。旗况覆盖按整圈估算，红旗按暂停 15 分钟计算，不会重建事故因果。</p>
-<p>正赛按模拟名次给前十计分，冲刺沿用历史积分。平分按正赛名次数，完全相同按名称排序。冠军占比用固定随机种子扰动完赛时间，补跑圈数越多波动越大。锁定轮次只在每站结束时按剩余满分上限判断。仅为模型敏感性参考，并非经校准的真实概率。存档仅保存在当前浏览器。</p></details>
+<p>正赛按模拟名次给前十计分，冲刺沿用历史积分。平分按正赛名次数，完全相同按名称排序。冠军占比用固定种子逐圈抽样圈速、进站、跟车和假设性赛道中断，策略与退赛名单保持不变，补跑圈数越多波动越大。锁定轮次只在每站结束时按剩余满分上限判断。仅为模型敏感性参考，并非经校准的真实概率。存档仅保存在当前浏览器。</p></details>
 </div></dialog>
 <dialog id=champ class=workbench aria-labelledby=champTitle>
 <div class=spread><small class=eyebrow>APEX 44　 /　 CHAMPIONSHIP</small><button class=link onclick="this.closest('dialog').close()">关闭 ×</button></div>
@@ -85,7 +85,7 @@
 <p>选择进站圈，下一圈开始用新胎。新增进站会先放在最长一段的中间，圈数可改。删除全部进站可用当前胎跑完。</p>
 <div class="pitRow dim"><span>圈末</span><span>换上轮胎</span><span>额外秒数</span><span></span></div><div id=pitRows></div>
 <div class=spread><button id=addStop>＋ 加一停</button><button class=link id=stock>载入历史</button><button class=link id=clearStops>不再进站</button></div>
-<div id=sequence aria-live=polite></div><p>含接管圈。新增一停按本站净损失估算，额外耗时可填 −5 到 15 秒。未检查库存和配方规则。</p><button id=commit></button></dialog>
-<div hidden id=focusBox></div><dialog id=guide aria-labelledby=heading><div class=spread><span id=count class=eyebrow></span><button class=link id=skip>退出导引 ×</button></div><progress id=progress max=6></progress><h2 id=heading></h2><div id=explain></div><div class=spread><button id=back>上一步</button><button id=forward autofocus>下一步 →</button></div></dialog>
+<div id=sequence aria-live=polite></div><p>含接管圈。新增一停按本站净损失估算，额外耗时可填 −5 到 15 秒。检查估计库存和干地双配方，已发生的历史停站按实际保留。</p><button id=commit></button></dialog>
+<dialog id=studio><div class=spread><b id=studioTitle></b><button onclick="this.closest('dialog').close()">关闭 ×</button></div><div id=studioMain></div></dialog><div hidden id=focusBox></div><dialog id=guide aria-labelledby=heading><div class=spread><span id=count class=eyebrow></span><button class=link id=skip>退出导引 ×</button></div><progress id=progress max=6></progress><h2 id=heading></h2><div id=explain></div><div class=spread><button id=back>上一步</button><button id=forward autofocus>下一步 →</button></div></dialog>
 <dialog id=help><div class=spread><strong>APEX 44　/　模型说明</strong><button onclick="this.closest('dialog').close()">关闭</button></div><div id=notes></div></dialog>
-</div><script src="models.js?v=e0d399dfd4"></script><script src="data.js?v=56844d4e12"></script><script src="watch.js?v=0db158cab9"></script><script src="engine.js?v=b00395f8c1"></script><script src="universe.js?v=99782bad4a"></script><script src="app.js?v=fffecd7edf"></script></body></html>
+</div><script src="models.js?v=e0d399dfd4"></script><script src="data.js?v=3a9028a7a8"></script><script src="insights.js?v=5c5a6f40f2"></script><script src="studio.js?v=d8b8cbdf0b"></script><script src="storage.js?v=c284cb47b3"></script><script src="watch.js?v=d38231e92f"></script><script src="engine.js?v=42edfda001"></script><script src="parallel.js?v=efc5f8cca8"></script><script src="universe.js?v=9168653c46"></script><script src="app.js?v=1600c3bf19"></script><script>if((location.protocol==="https:"||location.hostname==="localhost")&&"serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{})</script></body></html>

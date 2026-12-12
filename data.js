@@ -40,9 +40,18 @@ function progress(title,n,max){
 function failed(error,retry,season=false){
  const el=$('load')
  el.hidden=false
- el.innerHTML='<div><b>APEX 44</b>无法载入比赛数据<p>'+esc(error.message)+'</p><button>重试</button> <button>返回</button></div>'
+ el.innerHTML='<div><b>APEX 44</b>无法载入比赛数据<p>'+esc(error.message)+'</p><button>重试</button> <button>返回</button><p id="savedRaces"></p></div>'
+ if(!window.apex&&'caches'in window)caches.open('apex44-historical-1').then(async cache=>{
+  const urls=new Set((await cache.keys()).map(x=>x.url))
+  for(const r of index){
+   if(!endpoints.every(e=>urls.has('https://api.openf1.org/v1/'+e+'?session_key='+r.key)))continue
+   const btn=document.createElement('button')
+   btn.textContent='离线 · '+r.date.slice(0,4)+' '+r.title;btn.onclick=()=>openRace(r.key)
+   $('savedRaces')?.append(btn)
+  }
+ }).catch(()=>{})
  el.querySelector('button').onclick=retry
- el.querySelector('button:last-child').onclick=()=>{if(window.apex&&season)el.hidden=true;else openRace(window.apex?.D.key||11307)}
+ el.querySelectorAll('button')[1].onclick=()=>{if(window.apex&&season)el.hidden=true;else openRace(window.apex?.D.key||11307)}
 }
 async function readRace(key,compact=false){
  const D=structuredClone(catalog[key])

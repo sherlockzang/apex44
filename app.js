@@ -599,6 +599,10 @@ function form(){
  $('pitlabel').textContent='自定义 · 后续 '+custom.length+' 停'
  $('plan').innerHTML=strips(custom)
  }
+ const issue=disabled?'':tyreIssue(stopsToRun())
+ $('tyreNote').textContent=issue
+ $('tyreNote').hidden=!issue
+ if(issue)$('go').disabled=true
  drawPlot()
 }
 $('minus').onclick=()=>{pause();quickEdited=true;pit--;form()};$('plus').onclick=()=>{pause();quickEdited=true;pit++;form()};$('reset').onclick=()=>{pause();setPlan();$('advanced').open=false}
@@ -613,7 +617,7 @@ function render(reset=false){
  $('clock').textContent=[t/3600,t/60%60,t%60].map(x=>('0'+Math.floor(x)).slice(-2)).join(':')
  let [,tr,air,rain]=last(D.weather,t)||D.weather[0];$('tracktemp').textContent=tr+'°C';$('air').textContent=air+'°C';$('rain').textContent=rain?'有雨':'无雨'
  flagLabel(t>=lead[L]?'FIN':D.cond[n])
- const rank=c=>t>=finish?C.indexOf(c)+1:c.dns?100:c.dnf&&t>=c.end.at(-1)?90+C.indexOf(c)*.1:last(c.pos,t)?.[1]??C.indexOf(c)+1
+ const rank=c=>t>=finish?C.indexOf(c)+1:c.dns?100:c.dnf&&t>=c.end.at(-1)?90+C.indexOf(c)*.1:last(c.pos,t)?.[1]??c.pos[0]?.[1]??99
  order=C.slice().sort((a,b)=>rank(a)-rank(b))
  order.forEach((c,i)=>{
  let row=$('r'+C.indexOf(c)),l=lapAt(c,t),out=c.dns?'DNS':c.dnf&&t>=c.end.at(-1)?'DNF':t>=finish&&!c.rank?'NC':'',s=stint(c,l),g=last(c.gap,t>=finish?Infinity:t)
@@ -681,9 +685,21 @@ function cost(c,age,n,w=wet(n)){
  const warm=({S:.25,M:.65,H:1.15,I:.3,W:.4})[c]*Math.max(0,1-a/2)
  return base+rate*a+tail*Math.max(0,a-knee)**2+warm+rain
 }
+function tyreIssue(plan){
+ const used=car.st.filter(s=>s[0]<=lo).map(s=>s[1]),available={I:4,W:3,...insights[D.key].stock[car.name]}
+ const past=historyPlan()
+ if(plan.length===past.length&&plan.every((p,i)=>p.lap===past[i].lap&&p.tyre===past[i].tyre))return ''
+ for(const p of plan){
+  if(used.filter(x=>x===p.tyre).length>=available[p.tyre]&&!past.some(q=>q.lap===p.lap&&q.tyre===p.tyre))return '超出 '+p.tyre+' 胎估计库存'
+  used.push(p.tyre)
+ }
+ if(!car.dnf&&car.rank&&!events.some(e=>e.kind==='DNF'&&e.id===car.d)&&!used.some(x=>x==='I'||x==='W')&&new Set(used).size<2)return '干地完赛至少使用两种配方'
+ return ''
+}
 function run(){
  pause();if(preview)viewSim(false);let extra=clamp(+$('delay').value,-5,15);$('delay').value=extra
  const plan=stopsToRun()
+ if(tyreIssue(plan))return
  return fieldResult(planTimes(plan),plan)
 }
 function planTimes(plan){
@@ -849,6 +865,7 @@ function optimize(){
  const source=currentRecord.plan,tail=source.slice(1),first=source[0],until=(tail[0]?.lap??car.end.length-1)-1
  const choices=[],grid=[]
  const add=(plan,label)=>{
+ if(tyreIssue(plan))return null
  const score=solve(plan),v={plan,label,dt:score.time-currentRecord.time,place:score.place}
  choices.push(v);return v
  }
@@ -867,6 +884,7 @@ function optimize(){
  best.innerHTML='<div class="spread wrap"><div><small>'+choices.length+' 种方案 · 模型用时最短</small><div style="margin-top:5px"><strong>'+top.label+'　'+top.place+'</strong>　'+deltaLabel(top.dt,2,true)+' 秒</div></div><button class=primary id=useBest>载入并模拟 →</button></div>'
  $('useBest').onclick=()=>pickCandidate(top.plan)
  area.innerHTML='<table><thead><tr><th>圈末</th>'+['S','M','H','I','W'].map(x=>'<th>'+ty(x)+'</th>').join('')+'</tr></thead><tbody>'+grid.map((row,i)=>'<tr><td>L'+(lo+i)+'</td>'+row.map((v,j)=>{
+ if(!v)return '<td title="配方或估计库存受限">—</td>'
  const strength=Math.min(.55,.08+Math.abs(v.dt)*.035)
  return '<td><button class="'+(v===top?'pick':'')+'" data-i="'+i+'" data-j="'+j+'" title="'+v.label+' · '+v.place+' · '+v.dt.toFixed(3)+' 秒" style="background:rgba('+(v.dt<-.005?'27,166,127':v.dt>.005?'195,67,79':'146,164,188')+','+strength+')">'+(v.dt>.005?'+':'')+v.dt.toFixed(1)+'</button></td>'
  }).join('')+'</tr>').join('')+'</tbody></table>'
@@ -894,7 +912,7 @@ function labTab(mode){
  if(mode==='book')drawBook();else optimize()
 }
 $('labBtn').onclick=()=>{if($('app').classList.contains('watching'))replay.toggle(false);
- pause();persist();currentRecord=lo<=hi?snapshot():null
+ pause();persist();currentRecord=lo<=hi&&!tyreIssue(stopsToRun())?snapshot():null
  $('labContext').textContent=season+' '+D.title+' · '+car.name+' · 第 '+lo+' 圈'
  $('planBrief').innerHTML=currentRecord?'<div class="spread wrap"><span>当前方案　<strong>'+planLabel(currentRecord.plan)+'</strong></span><b class=mint>'+currentRecord.place+'</b></div><p>'+events.length+' 个事件 · '+bands.length+' 个天气段 · 载油变化 '+kg+' kg</p>':'回到较早圈数，再打开实验室搜索或保存。'
  $('savePlan').disabled=!currentRecord;$('adopt').disabled=!currentRecord||season!=='2026'

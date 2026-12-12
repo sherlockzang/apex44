@@ -1,5 +1,5 @@
 // All timing deltas are in seconds. No classifier for retirement causes.
-function runUniverse(D,settings,bonus={},reference=null){
+function runUniverse(D,settings,bonus={},reference=null,pass=1){
  const L=D.total,C=D.cars,local=settings.races[D.key]||{},grid=Array.from({length:L+1},(_,i)=>i)
  const median=(v,f=0)=>v.length?v.sort((a,b)=>a-b)[v.length>>1]:f
  const clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
@@ -20,11 +20,13 @@ function runUniverse(D,settings,bonus={},reference=null){
  const mid=grid.map(n=>median(C.filter(c=>c.end[n]).map(c=>time(c,n)),D.pace))
  const offsets=C.map(c=>median(c.end.slice(1).map((_,i)=>time(c,i+1)-mid[i+1]).filter(x=>Math.abs(x)<4),NaN))
  const stocks=['S','M','H','I','W'],cache=new Map()
- const allowed=(s,k)=>s.filter(x=>x===k).length<({S:2,M:2,H:2,I:4,W:3})[k]
+ let supply
+ const allowed=(s,k)=>s.filter(x=>x===k).length<supply[k]
+ const passing=D.passing??.5
  const valid=s=>s.some(k=>'IW'.includes(k))||new Set(s).size>=2
  const fee=n=>discount(flags[n])*D.loss
- function god(first,age,limit,c){
-  const id=[first,age,limit,reference?c.name:0].join('/')
+ function god(first,age,limit,c,must){
+  const id=[first,age,limit,must,...stocks.map(k=>supply[k]),reference?c.name:0].join('/')
   if(cache.has(id))return cache.get(id)
   // Bounded dynamic programming over lap, available sets and current stint.
   let dp=grid.map(()=>new Map()),best=Infinity,answer=[]
@@ -49,7 +51,7 @@ function runUniverse(D,settings,bonus={},reference=null){
      for(const o of options){
       let sum=cost+o.sum
       if(n===limit){
-       if((o.legal||limit<L)&&sum<best){best=sum;answer=o.plan}
+       if((o.legal||!must)&&sum<best){best=sum;answer=o.plan}
       }else if(sum<(dp[n].get(o.key)?.sum??Infinity))dp[n].set(o.key,{...o,sum})
      }
     }
@@ -82,8 +84,15 @@ function runUniverse(D,settings,bonus={},reference=null){
   const done=c.end.length-1,out=!!(c.dnf||c.dns||!c.rank),restore=out&&opt.finish==='restore'
   const stop=opt.finish==='out'?Math.min(done,opt.lap-1):null
   const N=stop??(restore?L:done),first=stocks.includes(c.st[0][1])?c.st[0][1]:'M',age=c.st[0][2]
+  const must=stop===null&&(!out||restore)
+  supply={S:2,M:2,H:2,I:4,W:3,...D.stock?.[id]}
   const mate=C.findIndex(x=>x.team===c.team&&x!==c)
-  const pace=Number.isFinite(offsets[i])?offsets[i]:Number.isFinite(offsets[mate])?offsets[mate]:0
+  const clean=(driver,n)=>driver?.end[n]&&n>1&&!driver.pit.some(([j])=>j===n||j===n-1)&&D.cond[n]==='GREEN'&&Math.abs(time(driver,n)-mid[n])<4
+  const cleanIds=grid.filter(n=>clean(c,n)),both=cleanIds.filter(n=>clean(C[mate],n))
+  const rel=median(both.map(n=>time(c,n)-time(C[mate],n)))
+  const ally=Number.isFinite(offsets[mate])?offsets[mate]+rel:0
+  const weight=cleanIds.length/(cleanIds.length+6)
+  const pace=weight*median(cleanIds.map(n=>time(c,n)-mid[n]))+(1-weight)*ally
   const history=c.st.slice(1).map(([n,k])=>[n-1,k]).filter(([n])=>n<N)
   const stock=history.slice()
   if(restore&&N>done){
@@ -94,7 +103,17 @@ function runUniverse(D,settings,bonus={},reference=null){
      stock.push([lap,wet[lap]>.43?'I':k==='H'?'M':'H'])
    }
   }
-  let plan=mode==='god'?god(first,age,N,c):mode==='ai'?engineer(first,age,c).filter(([n])=>n<N):mode==='manual'?(opt.plan||[]).filter(([n])=>n<N):stock
+  let plan=mode==='god'?god(first,age,N,c,must):mode==='ai'?engineer(first,age,c).filter(([n])=>n<N):mode==='manual'?(opt.plan||[]).filter(([n])=>n<N):stock
+  const used=()=>[first,...plan.map(x=>x[1])]
+  if(must&&mode!=='manual'&&(mode!=='hist'||restore)&&!valid(used())&&N>1){
+   const compound=['H','M','S'].find(k=>k!==first&&allowed(used(),k))
+   if(compound)plan=plan.filter(x=>x[0]<N-1).concat([[N-1,compound]])
+  }
+  if(mode==='manual'&&N){
+   if((opt.plan||[]).length!==plan.length)throw Error(id+' 进站圈超出有效圈数')
+   if(must&&!valid(used()))throw Error(id+' 干地完赛需要至少两种配方')
+   if(!used().every((k,j)=>allowed(used().slice(0,j),k)))throw Error(id+' 超出本站估计库存')
+  }
   const historicalFee=n=>{
    const p=c.pit.find(x=>x[0]===n)
    return p?Math.max(0,D.loss+clamp(p[1]-D.lane,-5,15))*discount(D.cond[n]):n>=done?fee(n):0
@@ -130,7 +149,7 @@ function runUniverse(D,settings,bonus={},reference=null){
   const laps=[0]
   let carry=0
   for(let n=1;n<=N;n++){
-   let base=n<=done?time(c,n):mid[n]+pace+(stock.some(([j])=>j===n-1)?fee(n-1):0)
+   let base=n<=done?time(c,n):mid[n]+(clean(C[mate],n) ? .65*pace+.35*(time(C[mate],n)-mid[n]+rel):pace)+(stock.some(([j])=>j===n-1)?fee(n-1):0)
    if(restore&&n===done&&base-mid[n]>12&&!history.some(([j])=>j===n-1))base=mid[n]+pace
    // Historical neutralisations already compress the original time gaps.
    const shrink=flags[n]===D.cond[n]?(flags[n]==='RED'?1:flags[n]==='SC'?.5:0):0
@@ -145,8 +164,8 @@ function runUniverse(D,settings,bonus={},reference=null){
    eligible:stop!==null?N>=Math.floor(.9*L):restore||!!c.rank,penalty:opt.penalty||0,
    actualTime:c.end.at(-1),traffic:0,priority:opt.priority||0}
  })
- const responding=settings.duel&&!reference&&rows.some(r=>r.mode==='god'||r.mode==='ai')
- const snapshots=responding?Object.fromEntries(rows.map(r=>[r.id,[0]])):null
+ const responding=settings.duel&&pass<5&&rows.some(r=>r.mode==='god'||r.mode==='ai')
+ const snapshots=responding||settings.trace?Object.fromEntries(rows.map(r=>[r.id,[0]])):null
  let order=rows.slice()
  for(let n=1;n<=L;n++){
   const active=order.filter(r=>r.N>=n)
@@ -158,15 +177,26 @@ function runUniverse(D,settings,bonus={},reference=null){
     r.elapsed=front.elapsed+(flags[n]==='RED'?.35:flags[n]==='SC'?1+Math.max(0,gap-1)*.32:Math.max(.3,gap))
    }else if(!pit&&settings.duel&&(r.changed||front.changed)&&gap<1&&gap>-1.3){
     const team=r.team===front.team&&r.priority>front.priority
-    const loss=team?0:gap<-.45?.16:Math.max(.12,.18-gap)
+    const advantage=front.laps[n]-r.laps[n]
+    const threshold=.25+.85*(1-passing)-clamp(advantage*.22,-.3,.35)
+    const loss=team?0:gap < -threshold ? .08+.16*(1-passing):Math.max(.08,.12+.16*(1-passing)-gap)
     r.elapsed+=loss;r.traffic+=loss
     if(team&&gap>0){front.elapsed+=gap+.2;front.traffic+=gap+.2}
    }
   }
-  if(responding)for(const r of active)snapshots[r.id].push(r.elapsed)
+  if(snapshots)for(const r of active)snapshots[r.id].push(r.elapsed)
   order=active.sort((a,b)=>a.elapsed-b.elapsed)
  }
- if(responding)return runUniverse(D,settings,bonus,snapshots)
+ const signature=JSON.stringify(rows.map(r=>r.plan))
+ if(responding&&signature!==reference?.signature){
+  Object.defineProperty(snapshots,'signature',{value:signature})
+  return runUniverse(D,settings,bonus,snapshots,pass+1)
+ }
+ if(settings.trace)for(const r of rows)r.ends=snapshots[r.id]
+ if(settings.sample)for(const r of rows){
+  r.noise=r.laps.map((dt,n)=>n&&flags[n]==='GREEN'?(n>r.N-r.missing?1.3:.27):.07)
+  r.risk=r.plan.map(([n])=>n)
+ }
  const changed=rows.some(r=>r.changed)
  for(const r of rows){r.elapsed+=r.penalty;delete r.laps}
  if(changed)rows.sort((a,b)=>b.eligible-a.eligible||b.N-a.N||a.elapsed-b.elapsed)
@@ -176,10 +206,10 @@ function runUniverse(D,settings,bonus={},reference=null){
   r.score=changed?(prices[r.rank]||0):r.points
   r.delta=r.score-r.points
  }
- return {key:D.key,rows,sprint:Object.values(bonus).some(x=>x>0)}
+ return {key:D.key,rows,pass,passing,...(settings.trace?{flags,wet}:{}),sprint:Object.values(bonus).some(x=>x>0)}
 }
 
-// Sample finish-time uncertainty conditional on each computed plan and DNF list.
+// Seeded lap, incident and pit uncertainty conditional on each strategy.
 function seasonReport(races,reps=500){
  const pts=[0,25,18,15,12,10,8,6,4,2,1],drivers={},teams={}
  let seed=19444
@@ -217,7 +247,21 @@ function seasonReport(races,reps=500){
  for(let trial=0;trial<reps;trial++){
   for(const x of [...a,...b]){x.trial=0;x.places=[]}
   for(const {rows} of races){
+   const incident=rand()<.18?1+Math.floor(rand()*Math.max(...rows.map(r=>r.N))):0
    let order=rows.filter(x=>x.eligible).map(r=>{
+    if(r.noise&&(r.changed||r.traffic)){
+     let d=0
+     for(let n=1;n<=r.N;n++){
+      if(n===incident)d*=.5
+      d+=(rand()+rand()+rand()-1.5)*2*r.noise[n]
+     }
+     for(const p of r.risk){
+      d+=(rand()-.5)*1.4+(rand()<.05?1+rand()*3:0)
+      if(incident&&p>=incident&&p<=incident+1)d-=6
+     }
+     if(r.traffic)d+=(rand()-.5)*Math.min(4,r.traffic)
+     return {r,t:r.elapsed+d}
+    }
     const sigma=r.changed||r.traffic?Math.sqrt(r.missing*2+r.N*.12+r.plan.length*.5):0
     return {r,t:r.elapsed+sigma*Math.sqrt(-2*Math.log(rand()))*Math.cos(6.283185*rand())}
    })

@@ -44,3 +44,32 @@ test('engineer does not anticipate rain, hindsight solver respects inventory',()
   for(const tyre of 'SMH')assert(k.filter(x=>x===tyre).length<=2)
  }
 })
+test('lapped finishers still need two dry compounds; DNF is independent',()=>{
+ const D=race()
+ D.cars[3].end.pop();D.loss=200
+ for(const mode of ['ai','god']){
+  const r=find(run({D3:{mode}},[],true,D),'D3')
+  assert.equal(r.N,49)
+  assert(r.plan.some(([n,k])=>k!==r.first&&n<49))
+ }
+ assert.throws(()=>run({D3:{mode:'manual',plan:[]}},[],false,D),/配方/)
+ assert.equal(find(run({D3:{mode:'manual',finish:'out',lap:9}},[],false,D),'D3').status,'DNF')
+})
+test('stock limits and wet exception apply to user strategies',()=>{
+ const d=race()
+ d.stock={D3:{M:1,S:1,H:1}}
+ assert.throws(()=>run({D3:{mode:'manual',plan:[[3,'M'],[33,'H']]}},[],false,d),/库存/)
+ assert.equal(find(run({D3:{mode:'manual',plan:[[19,'I']]}},[],false,d),'D3').plan[0][1],'I')
+})
+test('same scenario with traces has identical ranks and monotone lap clocks',()=>{
+ const settings={drivers:{D0:{mode:'god'},D1:{mode:'ai'},D11:{finish:'restore'}},races:{},duel:true}
+ const a=sim.runUniverse(race(),settings),b=sim.runUniverse(race(),{...settings,trace:true,sample:true})
+ assert(b.pass>=2&&b.pass<=5)
+ for(const row of b.rows){
+  assert.equal(row.rank,find(a,row.id).rank)
+  assert.equal(row.ends.length,row.N+1)
+  assert.equal(row.ends.at(-1),row.elapsed)
+  assert(row.ends.every((v,i)=>!i||v>row.ends[i-1]))
+ }
+ assert.equal(JSON.stringify(sim.seasonReport([b],50)),JSON.stringify(sim.seasonReport([b],50)))
+})
