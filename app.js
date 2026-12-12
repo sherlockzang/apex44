@@ -712,7 +712,20 @@ function drawPlot(){
  let end=Math.min(car.end.length,ref.end.length,sim?.length??99,opp.length)-1
  if(end<2){$('tip').hidden=true;$('plot').onmousemove=null;g.fillStyle=tone('soft');g.textAlign='center';g.fillText('退赛前不足两圈，无法比较车距',w/2,h/2);return}
  let b=sim?end:Math.min(end,Math.max(2,lapAt(car,t)-(t>=car.end.at(-1)?0:1))),a=sim?Math.min(b-1,Math.max(1,Math.min(custom?.[0]?.lap??(custom?lo:pit),old??99,rcFirst())-2)):Math.max(1,b-14)
- let v=ref.end.map((x,i)=>x-car.end[i]),z=sim&&opp.map((x,i)=>x-sim[i]),all=v.slice(a,b+1).concat(z?z.slice(a,b+1):[]),min=Math.min(...all),max=Math.max(...all),pad=Math.max(.2,(max-min)*.11);min-=pad;max+=pad
+ let v=ref.end.map((x,i)=>x-car.end[i]),z=sim&&opp.map((x,i)=>x-sim[i]),all=v.slice(a,b+1).concat(z?z.slice(a,b+1):[]),min=Math.min(...all),max=Math.max(...all),pad=Math.max(.2,(max-min)*.11)
+ // Anchor filled gaps to parity. Keep the unfilled comparison zoomed.
+ let ticks=[]
+ if(!z){
+  const low=Math.min(0,min-pad),high=Math.max(0,max+pad)
+  const raw=(high-low)/4,unit=10**Math.floor(Math.log10(raw))
+  const step=[1,1.25,1.5,2,2.5,3,4,5,6,8,10].find(k=>k*unit>=raw)*unit
+  const first=min>=0?0:Math.floor(low/step),last=max<=0?0:Math.ceil(high/step)
+  for(let n=first;n<=last;n++)ticks.push(n*step)
+  min=ticks[0];max=ticks.at(-1)
+ }else{
+  min-=pad;max+=pad
+  ticks=Array.from({length:5},(_,i)=>min+(max-min)*i/4)
+ }
  let X=n=>44+(w-59)*(n-a)/(b-a),Y=x=>10+(h-35)*(max-x)/(max-min)
  if(field)for(let e of events){
  if(e.kind==='DNF'||e.a>b||e.b<a)continue
@@ -720,11 +733,21 @@ function drawPlot(){
  let x=X(Math.max(a,e.a-1));g.fillRect(x,10,X(Math.min(b,e.b))-x,h-35)
  }
  g.font='10px Menlo';g.textAlign='right'
- for(let i=0;i<=4;i++){let x=min+(max-min)*i/4;g.fillStyle=tone('soft');g.fillText(x.toFixed(1),38,Y(x)+3);g.strokeStyle=tone('rule');g.beginPath();g.moveTo(44,Y(x));g.lineTo(w-15,Y(x));g.stroke()}
+ for(const x of ticks){
+  const zero=x===0
+  g.fillStyle=tone(zero?'plot':'soft')
+  g.fillText(zero?'0':x.toFixed(1),38,Y(x)+3)
+  g.strokeStyle=tone(zero?'soft':'rule');g.lineWidth=zero?1.5:1
+  g.beginPath();g.moveTo(44,Y(x));g.lineTo(w-15,Y(x));g.stroke()
+ }
+ g.fillStyle=tone('soft')
  g.textAlign='center';for(let n=a;n<=b;n+=Math.max(1,Math.ceil((b-a)/(w/50))))g.fillText('L'+n,X(n),h-7)
  function line(data,color){
  g.strokeStyle=color;g.lineWidth=2.2;g.beginPath();for(let i=a;i<=b;i++)g.lineTo(X(i),Y(data[i]));g.stroke()
- if(!z){g.lineTo(X(b),h-25);g.lineTo(X(a),h-25);let fill=g.createLinearGradient(0,0,0,h);fill.addColorStop(0,'#9eafdc44');fill.addColorStop(1,'#9eafdc00');g.fillStyle=fill;g.fill()}
+ if(!z){
+  g.lineTo(X(b),Y(0));g.lineTo(X(a),Y(0));g.closePath()
+  g.save();g.fillStyle=color;g.globalAlpha=0.16;g.fill('evenodd');g.restore()
+ }
  for(let i=a;i<=b;i++){g.beginPath();g.arc(X(i),Y(data[i]),i==b?3.5:2,0,7);g.fillStyle=color;g.fill()}
  }
  line(v,tone('plot'));if(z)line(z,tone('accent'))
