@@ -41,20 +41,26 @@ function installUniverse(pause){
  $('mvLevel').onclick=()=>{simple=!simple;section='edit';draw()}
  function guided(){
   const c=cfg(),active=ids.filter(id=>c.drivers[id].mode!=='hist')
-  const custom=Object.values(c.races).filter(r=>Object.keys(r.drivers||{}).length||r.zones?.length).length
-  const restored=ids.filter(id=>c.drivers[id].finish==='restore').length
-  const extras=ids.filter(id=>c.drivers[id].priority||c.drivers[id].clean).length
+  const custom=calendar.filter(r=>{
+   const pick=c.races[r.key]
+   return pick&&(Object.keys(pick.drivers||{}).length||pick.zones?.length)
+  }).map(r=>r.name)
+  const restored=ids.filter(id=>c.drivers[id].finish==='restore')
+  const extras=ids.filter(id=>c.drivers[id].priority||c.drivers[id].clean)
   const type=active.length===0?'hist':active.length===1&&c.drivers[active[0]].mode==='god'?'one':active.length===ids.length&&active.every(id=>c.drivers[id].mode==='god')?'all':'other'
   if(type==='one')focus=active[0]
   const preset={hist:'按历史策略',one:'只优化一位车手',all:'优化所有车手'}
-  if(type==='other')preset.other='保留专家策略组合'
-  content.innerHTML='<div class=brief><strong>这次想改变什么？</strong><label>策略范围'+choose(preset,type,'id=quickType')+'</label>'+
+  if(type==='other')preset.other='自定组合 · '+active.length+' 人'
+  const overrides=[
+   custom.length?'单站优先 · '+custom.join('、'):'',
+   restored.length?'尝试恢复完赛 · '+restored.join('、'):'',
+   extras.length?'慢停修正或队内优先 · '+extras.join('、'):''
+  ].filter(Boolean)
+  const summary=type==='one'?focus+' 预知天气与旗况，其余车手沿用历史策略。':type==='all'?'所有车手都预知天气与旗况，重新选择进站圈和轮胎。':type==='hist'?'全季默认沿用历史进站计划。':active.map(id=>id+' · '+modes[c.drivers[id].mode]).join('，')
+  content.innerHTML='<div class=seasonBrief><label>进站策略'+choose(preset,type,'id=quickType')+'</label>'+
    (type==='one'?'<label>目标车手'+choose(Object.fromEntries(ids.map(id=>[id,id+' · '+people[id][0]])),focus,'id=quickWho')+'</label>':'')+
-   '<p>'+(type==='one'?focus+' 预知天气和旗况，搜索进站与轮胎组合。其余车手沿用历史策略。':type==='all'?'所有车手都预知全程赛况并搜索策略。':type==='hist'?'以原始比赛策略为基准。':'已启用 '+active.length+' 位车手的自定策略。')+'</p>'+
-   '<label><input id=quickDuel type=checkbox '+(c.duel?'checked':'')+'> 考虑车流与超车影响</label>'+
-   '<p>23 场正赛 · 6 场冲刺积分沿用历史 · '+(restored?restored+' 人尝试恢复完赛':'默认保留历史退赛')+'</p>'+
-   (custom||extras?'<strong>仍生效的专家设置 · '+custom+' 站单独干预，'+extras+' 人有慢停修正或队内优先。单站优先。</strong>':'')+
-   '<p>需要手动进站、恢复完赛或更改天气？打开专家设置。</p></div>'
+   '<p>'+esc(summary)+'</p><label class=traffic><input id=quickDuel type=checkbox '+(c.duel?'checked':'')+'> 考虑车流与超车</label>'+
+   (overrides.length?'<aside><b>同时生效</b>'+overrides.map(t=>'<p>'+esc(t)+'</p>').join('')+'</aside>':'')+'</div>'
   const apply=(mode,id)=>{
    if(current().result&&!confirm('修改会清除当前模拟结果。需要保留时请先复制设置。继续？'))return draw()
    focus=id
@@ -71,7 +77,11 @@ function installUniverse(pause){
  function draw(){
   const brief=simple&&section==='edit'
   $('mv').classList.toggle('shortcut',brief)
-  $('mvLevel').textContent=brief?'专家设置':'引导设置'
+  $('mvLevel').textContent=brief?'调整单站与车手':'返回简易设置'
+  $('mvRun').textContent=brief?'推演 '+calendar.length+' 场正赛':'开始推演'
+  const actions=$('mvSlot').parentElement
+  if(brief)$('mvBody').after($('mvRun'))
+  else actions.append($('mvRun'))
   $('mvLevel').hidden=section!=='edit'
   $('mvReplay').hidden=section!=='report'
   $('mvRun').hidden=section!=='edit'
@@ -84,7 +94,7 @@ function installUniverse(pause){
   $('mvReport').disabled=!u.result
   $('mvReplay').disabled=!u.result||u.result.version!==2
   $('mvTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.section===section))
-  setMsg(issue||(unavailable?'存储空间不足，当前更改仅在本页有效。':u.result&&u.result.version!==2?'旧版存档 · 重新推演后可回放':u.result?'已完成 23 场正赛 · 6 场冲刺赛积分沿用历史':'调整车手策略，或直接按历史跑完整季。'))
+  setMsg(issue||(unavailable?'存储空间不足，当前更改仅在本页有效。':u.result&&u.result.version!==2?'旧版存档 · 重新推演后可回放':brief?'2026 赛季 · '+calendar.length+' 场正赛，冲刺积分沿用历史':u.result?'已完成 23 场正赛 · 6 场冲刺赛积分沿用历史':'单站设置优先于全季默认。'))
   issue=''
   if(section==='edit')brief?guided():editor()
   if(section==='report')report()

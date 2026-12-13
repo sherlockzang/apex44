@@ -335,3 +335,20 @@ dialog::backdrop{background:var(--glass)}dialog p,#guide p,.storageNote,.rcRow s
 #app #mode button{flex:1;border:none;background:none;padding:7px 0;color:var(--soft);font-size:12px}
 #app #mode button[aria-pressed=true]{color:var(--ink);background:var(--panel);box-shadow:0 1px 3px #0002;font-weight:600}
 #app #mode[hidden]{display:none}
+
+#app #mv.shortcut{width:min(580px,96vw);padding:22px}
+#app #mv.shortcut #mvControls{display:flex;flex-direction:column;gap:12px}
+#app #mv.shortcut #mvControls>.mvbar{display:flex;align-items:center;margin:0}
+#app #mv.shortcut #mvControls>.mvbar>*{margin:0;align-self:center}
+#app #mv.shortcut #mvControls #mvLevel{margin-left:auto}
+#app #mv.shortcut #files[open]{order:2;flex-basis:100%}
+#app #mv.shortcut summary{margin:4px 0}
+#app #mv.shortcut #mvTabs{border-top:0;margin:0}
+#mv .seasonBrief{display:grid;gap:12px;padding:18px 0 6px;border-top:1px solid var(--rule)}
+#mv .seasonBrief label{display:flex;align-items:center;gap:10px;font-weight:600}
+#mv .seasonBrief select{margin-left:auto;width:65%;min-width:0}
+#mv .seasonBrief p{margin:0;line-height:1.55;overflow-wrap:anywhere}
+#mv .seasonBrief aside{padding:10px 14px;background:var(--sub);border-radius:6px}
+#app #mv.shortcut #mvRun{order:0;margin:0}
+#app #mv.shortcut #mvControls>details{order:1}
+@media(max-width:520px){#app #mv.shortcut{padding:14px}#app #mv.shortcut #mvControls #mvLevel{margin-left:0}}
