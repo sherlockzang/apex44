@@ -1,0 +1,19 @@
+<?xml version="1.0" standalone="yes"?><!-- sparkle-sign-warning:
+IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
+--><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>APEX 44</title>
+        <item>
+            <title>4.0.7</title>
+            <pubDate>Sun, 13 Dec 2026 12:20:15 +0800</pubDate>
+            <sparkle:version>7</sparkle:version>
+            <sparkle:shortVersionString>4.0.7</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <enclosure url="https://github.com/sherlockzang/apex44/releases/download/v4-alpha7/APEX44-V4-alpha7-mac.zip" length="1291114" type="application/octet-stream" sparkle:edSignature="hRrSQQQallLdWB8MnplmwPT7+NVz9Ooo4XEaX3s3YTE3/26JfrmWiTtdAeIY8Lpt7QesyxxrTdJ8fdmtE3i/Cg=="></enclosure>
+        </item>
+    </channel>
+</rss><!-- sparkle-signatures:
+edSignature: sp9p3FhXQrzNblmImdGRuIpID55mPSz0dAlhv4uaU+mq3Qle5+wHi7z32Bi40l8+0PxALGBuLx9LQEGfyo00Dg==
+length: 1130
+-->
