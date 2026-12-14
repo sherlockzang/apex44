@@ -4,16 +4,16 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>APEX 44</title>
         <item>
-            <title>4.0.20</title>
-            <pubDate>Mon, 14 Dec 2026 12:22:23 +0800</pubDate>
-            <sparkle:version>20</sparkle:version>
-            <sparkle:shortVersionString>4.0.20</sparkle:shortVersionString>
+            <title>4.0.21</title>
+            <pubDate>Mon, 14 Dec 2026 13:31:43 +0800</pubDate>
+            <sparkle:version>21</sparkle:version>
+            <sparkle:shortVersionString>4.0.21</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <enclosure url="https://github.com/sherlockzang/apex44/releases/download/v4-rc10/APEX44-V4-rc10-mac.zip" length="8880371" type="application/octet-stream" sparkle:edSignature="eEXk2eHXD7KWRSJr8mmIy/9o83v9bBALqqk3ixVaADthP9A/1LIKdjCA/oh9rK+nnXfHlDu5FnyyCTZdYu1XBg=="></enclosure>
+            <enclosure url="https://github.com/sherlockzang/apex44/releases/download/v4-rc11/APEX44-V4-rc11-mac.zip" length="8923298" type="application/octet-stream" sparkle:edSignature="2IIBE12vPjF87C+kLTWoa1zT9OGwlnTEGgxkBlnatDsociAuTUdpGbsbvyfbDDkbTVlPwoHjiK6MoEVrqnx6AQ=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: 6/Q7zpgk1IYTcuGOqch1v3/SpPg7E70JhiBQNI+HC2SKo2nyJDDA88pWChfiIx1L9JnWzPkx+3M+WkA/r26CAA==
+edSignature: EoOQVP0nQWw0nmi5fkU7oBpij1eHZ43I+qWqFb3Dl/Ldc3POnT1zOTLRpVfSggz0sNg4smKX330U3kaI78rtBg==
 length: 1129
 -->
