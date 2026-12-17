@@ -4,21 +4,20 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>APEX 44</title>
         <item>
-            <title>4.2.5</title>
-            <pubDate>Thu, 17 Dec 2026 23:03:31 +0800</pubDate>
-            <sparkle:version>77</sparkle:version>
-            <sparkle:shortVersionString>4.2.5</sparkle:shortVersionString>
+            <title>4.2.6</title>
+            <pubDate>Thu, 17 Dec 2026 23:10:20 +0800</pubDate>
+            <sparkle:version>78</sparkle:version>
+            <sparkle:shortVersionString>4.2.6</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="plain-text"><![CDATA[• 赛季中后期，落后车队交付性能部件有机会加快追赶。领先车队仍可持续研发，保有优势。
-• 研发与训练的赛车对比新增双方赛季提速、追赶收益及差距变化。
-• 区分各赛道的起步空间与正赛超车难度。保留速度差、轮胎、攻防和旗况的影响。
-• 降低发车前部件故障频率，按车辆可靠性与部件磨损评估 DNS 风险。
+            <description sparkle:format="plain-text"><![CDATA[• 实时排位新增双车尾流。选择领跑车、出站时机和目标间隔，下一次回库可交换角色。
+• 对手可利用出站空隙插入并蹭尾流。跟车太近会受脏空气影响，慢车阻挡仍由赛会调查。
+• 分段显示跟车对象、车距及交通带来的毫秒得失。尾流预约随排位进度保存。
 ]]></description>
-            <enclosure url="https://github.com/sherlockzang/apex44/releases/download/v4.2.5/APEX44-V4.2.5-mac.zip" length="10829158" type="application/octet-stream" sparkle:edSignature="MHpQZqs9UF4v9Mkum1HzzWFy+n+ZTcu5UL5d8PbvdZe4W8mn7AgOPfNOAVsOcIKa1kAmE0K1EMLizqCp88C9BA=="></enclosure>
+            <enclosure url="https://github.com/sherlockzang/apex44/releases/download/v4.2.6/APEX44-V4.2.6-mac.zip" length="10847960" type="application/octet-stream" sparkle:edSignature="bu46WVgUpwjKlbzuxXuQJKTOjBLsaa8t/zVTEEGRDRNfQOU8ozkDULzyL7E/BtXWSL9ezDKG4RrV99mkETCZAA=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: DUqzht4ACmxi25qapJSZjMdzh7mOSPADxP7FzTra6cNxppqbC/wGbc12DmpNbUXnyK+E/CoBBiL7b8QF1M8XCg==
-length: 1630
+edSignature: jgeqk2J6FUwNca4/+Fh8RzW5BgY/0It5StO29oMCb++PznaA1uzZD9tEoa1wYzl+2OmOPvxw+ydGajaOOlJNAw==
+length: 1554
 -->
