@@ -4,22 +4,22 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>APEX 44</title>
         <item>
-            <title>4.1</title>
-            <pubDate>Thu, 17 Dec 2026 18:27:42 +0800</pubDate>
-            <sparkle:version>71</sparkle:version>
-            <sparkle:shortVersionString>4.1</sparkle:shortVersionString>
+            <title>4.2.1</title>
+            <pubDate>Thu, 17 Dec 2026 19:28:20 +0800</pubDate>
+            <sparkle:version>73</sparkle:version>
+            <sparkle:shortVersionString>4.2.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="plain-text"><![CDATA[• 车队无线电会主动报告抓地力和轮胎状态。策略工程师预测出站名次、净收益和对手抢停机会，可采纳建议或保持计划。
-• 赛后按本场赛果生成头条、争议焦点和车手采访。点选超车、事故或关键进站即可跳到对应圈。
-• 在车手页查看队内竞争与让车服从度。签约成绩赞助商，招聘技术总监、首席策略师和赛车工程师。
-• 车手学院可安排 FP1 试驾。总部显示董事会目标、信任变化和季末解雇风险。
-• 保留旧生涯、R0 教学和签名更新说明。
+            <description sparkle:format="plain-text"><![CDATA[• 新增车手生病、队内矛盾升级、预算帽调查、赞助商临时加码、工厂事故五类围场事件。
+• 车手生病须由备用或青训车手顶替。罕见伤情可能持续 2–3 站，原车手康复自动归队。
+• 九类事件均提供多种选择。周末前查看费用、资源要求与默认方案，进入周末后按已选方案执行。
+• 正赛后根据实际赛果、罚时或预算帽使用率兑现承诺。部分失利会在下一站触发后续整改，可再次决定如何处理。
+• 保留原有生涯、沙盒模式、R0 教学与签名更新说明。
 ]]></description>
-            <enclosure url="https://github.com/sherlockzang/apex44/releases/download/v4.1/APEX44-V4.1-mac.zip" length="10616557" type="application/octet-stream" sparkle:edSignature="UNN10HCuBf8uWZki5hvx5jJh+0GbhdR3WY6mqPfcLyhhO6u5OIhQB2dMB+PXoVG8gnsnEAt5vvt3FHzaZb8BBg=="></enclosure>
+            <enclosure url="https://github.com/sherlockzang/apex44/releases/download/v4.2.1/APEX44-V4.2.1-mac.zip" length="10684081" type="application/octet-stream" sparkle:edSignature="o4ksW8XWyX/sX/0H5OvKewKIvIJhV7ZGx2nmi8r1+vtfSa4qpXlELU+kjGYUfU3jQqhTP4ZG8TZIfZ7KyCjvBQ=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: 8SX/iOpSet6OYWf7PWSUeoCDIN6T2Jf7ELPj4rI+VrmbbWFDFGdO0Oo6zYMxUlYWBK4VjXVfY7yeZ2ADgAwfAw==
-length: 1792
+edSignature: BU1Y+XVZ+UR8IhVaPAx311mPfpO8TXIAOOQzhahK1FNFcXOsvGeLqz90/uyqUim31lhII0tB4GhwWXW0oDisAQ==
+length: 1811
 -->
