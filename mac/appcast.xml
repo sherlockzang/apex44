@@ -4,16 +4,22 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>APEX 44</title>
         <item>
-            <title>4.0</title>
-            <pubDate>Thu, 17 Dec 2026 14:16:06 +0800</pubDate>
-            <sparkle:version>69</sparkle:version>
-            <sparkle:shortVersionString>4.0</sparkle:shortVersionString>
+            <title>4.1</title>
+            <pubDate>Thu, 17 Dec 2026 18:27:42 +0800</pubDate>
+            <sparkle:version>71</sparkle:version>
+            <sparkle:shortVersionString>4.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <enclosure url="https://github.com/sherlockzang/apex44/releases/download/v4.0/APEX44-V4.0-mac.zip" length="10523341" type="application/octet-stream" sparkle:edSignature="bRFgtfdS9PPZQco0VnDxjVScpr9q2UKdenOEn1RuEyvIHZDOeAknNJ+JhLOpUoqjM5X5QMglqbTccuyzfWUXAQ=="></enclosure>
+            <description sparkle:format="plain-text"><![CDATA[• 车队无线电会主动报告抓地力和轮胎状态。策略工程师预测出站名次、净收益和对手抢停机会，可采纳建议或保持计划。
+• 赛后按本场赛果生成头条、争议焦点和车手采访。点选超车、事故或关键进站即可跳到对应圈。
+• 在车手页查看队内竞争与让车服从度。签约成绩赞助商，招聘技术总监、首席策略师和赛车工程师。
+• 车手学院可安排 FP1 试驾。总部显示董事会目标、信任变化和季末解雇风险。
+• 保留旧生涯、R0 教学和签名更新说明。
+]]></description>
+            <enclosure url="https://github.com/sherlockzang/apex44/releases/download/v4.1/APEX44-V4.1-mac.zip" length="10616557" type="application/octet-stream" sparkle:edSignature="UNN10HCuBf8uWZki5hvx5jJh+0GbhdR3WY6mqPfcLyhhO6u5OIhQB2dMB+PXoVG8gnsnEAt5vvt3FHzaZb8BBg=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: dWHtxoTQ2GOD0CE46nlYODq9G08Q6k/AXWzwge/KJ/B05FC/kGNJHJIMPf1Bb4h00aiwREMGWMn/K9JVHJ82Bg==
-length: 1118
+edSignature: 8SX/iOpSet6OYWf7PWSUeoCDIN6T2Jf7ELPj4rI+VrmbbWFDFGdO0Oo6zYMxUlYWBK4VjXVfY7yeZ2ADgAwfAw==
+length: 1792
 -->
