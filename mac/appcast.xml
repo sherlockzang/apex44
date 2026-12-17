@@ -4,22 +4,23 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>APEX 44</title>
         <item>
-            <title>4.2.2</title>
-            <pubDate>Thu, 17 Dec 2026 19:50:38 +0800</pubDate>
-            <sparkle:version>74</sparkle:version>
-            <sparkle:shortVersionString>4.2.2</sparkle:shortVersionString>
+            <title>4.2.3</title>
+            <pubDate>Thu, 17 Dec 2026 21:31:01 +0800</pubDate>
+            <sparkle:version>75</sparkle:version>
+            <sparkle:shortVersionString>4.2.3</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="plain-text"><![CDATA[• 积分榜新增车手与车队争冠倒计时、最早夺冠场次、末站决战及出局名单。直播按当前排名推演，赛后按正式结果确认。
-• 夺冠时展示庆祝动画、无线电、特别新闻与奖励。围场档案记录锁定地点、领先分数和提前站数。
-• 直播导演平滑赛段节奏和车距变化，减少频繁切镜。主图保持全景，可拖动的导演小窗支持自动缩放、双画面、超车半速回放、争冠优先与中文语音解说。慢放不改变比赛速度。
-• 修正巴西站维修区进出路线，赛车沿独立出口绕过前三弯，再汇入直道。
-• 保留旧生涯、伤病替补与 R0 教学。
+            <description sparkle:format="plain-text"><![CDATA[• 生涯自然天气也能遇到强暴雨。保留下雨概率，增强最强一档雨势，持续积水可能升级为红旗。
+• 雨势加大时优先由安全车带队。逐圈复查积水和能见度，减少车阵收紧造成的不必要红旗。
+• 同一轮雨势延续时不再反复播报安全车出动。路况好转后恢复绿旗。
+• 仍保留极端暴雨、降雪、事故救援及手动红旗。排位赛规则不变。
+• 机械退赛的报废部件必须更换，优先使用库存。新件占用配额，超额按原规则罚退。
+• 冲刺赛和正赛分别结算事故重建、前翼、底板及悬挂维修，赛后显示逐车明细与实付金额。单纯动力部件故障不再统一扣车损费。
 ]]></description>
-            <enclosure url="https://github.com/sherlockzang/apex44/releases/download/v4.2.2/APEX44-V4.2.2-mac.zip" length="10761553" type="application/octet-stream" sparkle:edSignature="ghAaql0Ggx6g5Z2Igy1Q2OyDlQ+uCPPpYwadRM0jjFJiKFOFGyw+MXHZnYqlwa/ELpoJqf0cc/FNaf4G+leWCA=="></enclosure>
+            <enclosure url="https://github.com/sherlockzang/apex44/releases/download/v4.2.3/APEX44-V4.2.3-mac.zip" length="10771609" type="application/octet-stream" sparkle:edSignature="uiViYg/3gO2V92eSZUsQ5JkStV2zWqkik8GNc5cB84RSULBe15OsjcW28L7tSrFLaFsDktKv+YPmWfm352fkBg=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: 6+kqytyKB6KUVA2zqKPq05eW8t8+nmJad5YYyfE9of+UWVPtitwXc+LbHlZILCiAXpkPLKgTkT8lwzp+KYCjBg==
-length: 1895
+edSignature: Y0XeWw2uNDtrSn4ix6Mbk8dhA6prgwMhYaE+nYf/CZdtdgbgy060LzXQ3o7EQxqdZK86ZcXYfwk05hBgHkFRBA==
+length: 1941
 -->
