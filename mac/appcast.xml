@@ -4,23 +4,21 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>APEX 44</title>
         <item>
-            <title>4.2.3</title>
-            <pubDate>Thu, 17 Dec 2026 21:31:01 +0800</pubDate>
-            <sparkle:version>75</sparkle:version>
-            <sparkle:shortVersionString>4.2.3</sparkle:shortVersionString>
+            <title>4.2.5</title>
+            <pubDate>Thu, 17 Dec 2026 23:03:31 +0800</pubDate>
+            <sparkle:version>77</sparkle:version>
+            <sparkle:shortVersionString>4.2.5</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="plain-text"><![CDATA[• 生涯自然天气也能遇到强暴雨。保留下雨概率，增强最强一档雨势，持续积水可能升级为红旗。
-• 雨势加大时优先由安全车带队。逐圈复查积水和能见度，减少车阵收紧造成的不必要红旗。
-• 同一轮雨势延续时不再反复播报安全车出动。路况好转后恢复绿旗。
-• 仍保留极端暴雨、降雪、事故救援及手动红旗。排位赛规则不变。
-• 机械退赛的报废部件必须更换，优先使用库存。新件占用配额，超额按原规则罚退。
-• 冲刺赛和正赛分别结算事故重建、前翼、底板及悬挂维修，赛后显示逐车明细与实付金额。单纯动力部件故障不再统一扣车损费。
+            <description sparkle:format="plain-text"><![CDATA[• 赛季中后期，落后车队交付性能部件有机会加快追赶。领先车队仍可持续研发，保有优势。
+• 研发与训练的赛车对比新增双方赛季提速、追赶收益及差距变化。
+• 区分各赛道的起步空间与正赛超车难度。保留速度差、轮胎、攻防和旗况的影响。
+• 降低发车前部件故障频率，按车辆可靠性与部件磨损评估 DNS 风险。
 ]]></description>
-            <enclosure url="https://github.com/sherlockzang/apex44/releases/download/v4.2.3/APEX44-V4.2.3-mac.zip" length="10771609" type="application/octet-stream" sparkle:edSignature="uiViYg/3gO2V92eSZUsQ5JkStV2zWqkik8GNc5cB84RSULBe15OsjcW28L7tSrFLaFsDktKv+YPmWfm352fkBg=="></enclosure>
+            <enclosure url="https://github.com/sherlockzang/apex44/releases/download/v4.2.5/APEX44-V4.2.5-mac.zip" length="10829158" type="application/octet-stream" sparkle:edSignature="MHpQZqs9UF4v9Mkum1HzzWFy+n+ZTcu5UL5d8PbvdZe4W8mn7AgOPfNOAVsOcIKa1kAmE0K1EMLizqCp88C9BA=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: Y0XeWw2uNDtrSn4ix6Mbk8dhA6prgwMhYaE+nYf/CZdtdgbgy060LzXQ3o7EQxqdZK86ZcXYfwk05hBgHkFRBA==
-length: 1941
+edSignature: DUqzht4ACmxi25qapJSZjMdzh7mOSPADxP7FzTra6cNxppqbC/wGbc12DmpNbUXnyK+E/CoBBiL7b8QF1M8XCg==
+length: 1630
 -->
