@@ -4,22 +4,22 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>APEX 44</title>
         <item>
-            <title>4.2.1</title>
-            <pubDate>Thu, 17 Dec 2026 19:28:20 +0800</pubDate>
-            <sparkle:version>73</sparkle:version>
-            <sparkle:shortVersionString>4.2.1</sparkle:shortVersionString>
+            <title>4.2.2</title>
+            <pubDate>Thu, 17 Dec 2026 19:50:38 +0800</pubDate>
+            <sparkle:version>74</sparkle:version>
+            <sparkle:shortVersionString>4.2.2</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="plain-text"><![CDATA[• 新增车手生病、队内矛盾升级、预算帽调查、赞助商临时加码、工厂事故五类围场事件。
-• 车手生病须由备用或青训车手顶替。罕见伤情可能持续 2–3 站，原车手康复自动归队。
-• 九类事件均提供多种选择。周末前查看费用、资源要求与默认方案，进入周末后按已选方案执行。
-• 正赛后根据实际赛果、罚时或预算帽使用率兑现承诺。部分失利会在下一站触发后续整改，可再次决定如何处理。
-• 保留原有生涯、沙盒模式、R0 教学与签名更新说明。
+            <description sparkle:format="plain-text"><![CDATA[• 积分榜新增车手与车队争冠倒计时、最早夺冠场次、末站决战及出局名单。直播按当前排名推演，赛后按正式结果确认。
+• 夺冠时展示庆祝动画、无线电、特别新闻与奖励。围场档案记录锁定地点、领先分数和提前站数。
+• 直播导演平滑赛段节奏和车距变化，减少频繁切镜。主图保持全景，可拖动的导演小窗支持自动缩放、双画面、超车半速回放、争冠优先与中文语音解说。慢放不改变比赛速度。
+• 修正巴西站维修区进出路线，赛车沿独立出口绕过前三弯，再汇入直道。
+• 保留旧生涯、伤病替补与 R0 教学。
 ]]></description>
-            <enclosure url="https://github.com/sherlockzang/apex44/releases/download/v4.2.1/APEX44-V4.2.1-mac.zip" length="10684081" type="application/octet-stream" sparkle:edSignature="o4ksW8XWyX/sX/0H5OvKewKIvIJhV7ZGx2nmi8r1+vtfSa4qpXlELU+kjGYUfU3jQqhTP4ZG8TZIfZ7KyCjvBQ=="></enclosure>
+            <enclosure url="https://github.com/sherlockzang/apex44/releases/download/v4.2.2/APEX44-V4.2.2-mac.zip" length="10761553" type="application/octet-stream" sparkle:edSignature="ghAaql0Ggx6g5Z2Igy1Q2OyDlQ+uCPPpYwadRM0jjFJiKFOFGyw+MXHZnYqlwa/ELpoJqf0cc/FNaf4G+leWCA=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: BU1Y+XVZ+UR8IhVaPAx311mPfpO8TXIAOOQzhahK1FNFcXOsvGeLqz90/uyqUim31lhII0tB4GhwWXW0oDisAQ==
-length: 1811
+edSignature: 6+kqytyKB6KUVA2zqKPq05eW8t8+nmJad5YYyfE9of+UWVPtitwXc+LbHlZILCiAXpkPLKgTkT8lwzp+KYCjBg==
+length: 1895
 -->
