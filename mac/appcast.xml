@@ -4,21 +4,20 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>APEX 44</title>
         <item>
-            <title>4.2.8</title>
-            <pubDate>Thu, 17 Dec 2026 23:55:43 +0800</pubDate>
-            <sparkle:version>80</sparkle:version>
-            <sparkle:shortVersionString>4.2.8</sparkle:shortVersionString>
+            <title>4.2.9</title>
+            <pubDate>Fri, 18 Dec 2026 00:16:29 +0800</pubDate>
+            <sparkle:version>81</sparkle:version>
+            <sparkle:shortVersionString>4.2.9</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="plain-text"><![CDATA[• 本队自动进站和工程师共用配速损失推演。平斑、前翼损伤、起泡、颗粒化、过热和严重磨损会触发重算。
-• 计入维修、车流、排队、旗况、后续胎组和天气转换。手动进站仍由玩家决定。
-• 单列底板、悬挂、动力过热及机械衰减。制动衰减与锁死分开模拟，托管驾驶会减轻负荷。
-• 策略师与赛车工程师的等级影响候选窗口、对手反应、判断误差和磨损预测。可在工程师分析中查看。
+            <description sparkle:format="plain-text"><![CDATA[• 对手策略分为激进、保守、灵活和赌博四类。工程师积累经验、跳槽和被挖角，车手卡片的对手策略与车队人员页显示等级。
+• 抢跑与 SC、VSC 最低用时违规可能触发得来速或停走。排名塔显示 DT、SG，最后三圈新判罚折算 20 或 30 秒。
+• 调整跟车损失随车距的变化，保留直道尾流收益。工程师分析显示本圈空气动力净损失。
 ]]></description>
-            <enclosure url="https://github.com/sherlockzang/apex44/releases/download/v4.2.8/APEX44-V4.2.8-mac.zip" length="10903477" type="application/octet-stream" sparkle:edSignature="FJMRh6a3hVQKEbEgV/wh1/k7tfYQJNAW+ziQypOOWkVdxQDWiNMGlwKMsXmSJJlfqHtLOdGFr+8JlTnZImghAw=="></enclosure>
+            <enclosure url="https://github.com/sherlockzang/apex44/releases/download/v4.2.9/APEX44-V4.2.9-mac.zip" length="10916125" type="application/octet-stream" sparkle:edSignature="46PY4mBbiUmj4TZnNnJQSX0oOr3c7MOmGqtxtlSBWKkAMNjDm3ZFPBPQfZB+G2SxB7NFl1VkQM9RawRJfVIuAg=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: mFqwQvG/xH3brG/M5NC4JDluQfaMkfk6egl288an6l/9u7lKITqCBUIcwjwze1vsvmuvYf2WvNVXH2Dt7C13CQ==
-length: 1727
+edSignature: 2yIbRwt5ncoxEonZ5jQNAoaTaC+upCqnqy9uFVY4rqpQGkdE3TkO/QryZf0tG9R/It0+tFR0pAe6do7045uSDg==
+length: 1643
 -->
