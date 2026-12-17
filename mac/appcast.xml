@@ -4,20 +4,21 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>APEX 44</title>
         <item>
-            <title>4.2.6</title>
-            <pubDate>Thu, 17 Dec 2026 23:10:20 +0800</pubDate>
-            <sparkle:version>78</sparkle:version>
-            <sparkle:shortVersionString>4.2.6</sparkle:shortVersionString>
+            <title>4.2.8</title>
+            <pubDate>Thu, 17 Dec 2026 23:55:43 +0800</pubDate>
+            <sparkle:version>80</sparkle:version>
+            <sparkle:shortVersionString>4.2.8</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="plain-text"><![CDATA[• 实时排位新增双车尾流。选择领跑车、出站时机和目标间隔，下一次回库可交换角色。
-• 对手可利用出站空隙插入并蹭尾流。跟车太近会受脏空气影响，慢车阻挡仍由赛会调查。
-• 分段显示跟车对象、车距及交通带来的毫秒得失。尾流预约随排位进度保存。
+            <description sparkle:format="plain-text"><![CDATA[• 本队自动进站和工程师共用配速损失推演。平斑、前翼损伤、起泡、颗粒化、过热和严重磨损会触发重算。
+• 计入维修、车流、排队、旗况、后续胎组和天气转换。手动进站仍由玩家决定。
+• 单列底板、悬挂、动力过热及机械衰减。制动衰减与锁死分开模拟，托管驾驶会减轻负荷。
+• 策略师与赛车工程师的等级影响候选窗口、对手反应、判断误差和磨损预测。可在工程师分析中查看。
 ]]></description>
-            <enclosure url="https://github.com/sherlockzang/apex44/releases/download/v4.2.6/APEX44-V4.2.6-mac.zip" length="10847960" type="application/octet-stream" sparkle:edSignature="bu46WVgUpwjKlbzuxXuQJKTOjBLsaa8t/zVTEEGRDRNfQOU8ozkDULzyL7E/BtXWSL9ezDKG4RrV99mkETCZAA=="></enclosure>
+            <enclosure url="https://github.com/sherlockzang/apex44/releases/download/v4.2.8/APEX44-V4.2.8-mac.zip" length="10903477" type="application/octet-stream" sparkle:edSignature="FJMRh6a3hVQKEbEgV/wh1/k7tfYQJNAW+ziQypOOWkVdxQDWiNMGlwKMsXmSJJlfqHtLOdGFr+8JlTnZImghAw=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: jgeqk2J6FUwNca4/+Fh8RzW5BgY/0It5StO29oMCb++PznaA1uzZD9tEoa1wYzl+2OmOPvxw+ydGajaOOlJNAw==
-length: 1554
+edSignature: mFqwQvG/xH3brG/M5NC4JDluQfaMkfk6egl288an6l/9u7lKITqCBUIcwjwze1vsvmuvYf2WvNVXH2Dt7C13CQ==
+length: 1727
 -->
