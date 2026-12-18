@@ -4,18 +4,18 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>APEX 44</title>
         <item>
-            <title>4.3.3</title>
-            <pubDate>Fri, 18 Dec 2026 14:04:23 +0800</pubDate>
-            <sparkle:version>85</sparkle:version>
-            <sparkle:shortVersionString>4.3.3</sparkle:shortVersionString>
+            <title>4.3.4</title>
+            <pubDate>Fri, 18 Dec 2026 14:18:20 +0800</pubDate>
+            <sparkle:version>86</sparkle:version>
+            <sparkle:shortVersionString>4.3.4</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="plain-text"><![CDATA[V4.3.3 · 排位和冲刺排位的 FIA 通报栏仅随窗口可用宽度调整，切换阶段、暂停和完圈时保持位置与宽度。
+            <description sparkle:format="plain-text"><![CDATA[V4.3.4 · 排位和比赛综合评估雨战风险，显示红旗原因。尾流移到双车指令，车队动态与赛会通报分开。
 ]]></description>
-            <enclosure url="https://github.com/sherlockzang/apex44/releases/download/v4.3.3/APEX44-V4.3.3-mac.zip" length="11093370" type="application/octet-stream" sparkle:edSignature="G0FNpXFIIfUZ7cv2k2iTFru3DQeEgomAEu2kUEwbNEDeMQyX40d/cJIR+uwK2rzbvgqcJ6dKkILQy512LhV8AQ=="></enclosure>
+            <enclosure url="https://github.com/sherlockzang/apex44/releases/download/v4.3.4/APEX44-V4.3.4-mac.zip" length="11104300" type="application/octet-stream" sparkle:edSignature="rrmYp7Cr9HLpx6qilybb6EzZu/NlhSwJkKXI3tvrc33MEKbrBcQFuoZpGjUwUQvw+VzX9TsDVc4mKQA6urJ5Cg=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: TmS2HcyUg9p9Pl62byr2RB3bPBGSkMqf1fNIBzelG7RBPBmir2UA6HN97PjyN4uzVdNkIPT/zdc11YNK1RBhDQ==
-length: 1345
+edSignature: stSvjkVD5kszpiie3BvyvW3y4J8qyAMourt3z79Ko1GE2qbe/rdlFcQXHYF0xCQ9gDHz+2ght+UUzVlKJ5lfCw==
+length: 1343
 -->
