@@ -4,18 +4,18 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>APEX 44</title>
         <item>
-            <title>4.3.2</title>
-            <pubDate>Fri, 18 Dec 2026 13:54:04 +0800</pubDate>
-            <sparkle:version>84</sparkle:version>
-            <sparkle:shortVersionString>4.3.2</sparkle:shortVersionString>
+            <title>4.3.3</title>
+            <pubDate>Fri, 18 Dec 2026 14:04:23 +0800</pubDate>
+            <sparkle:version>85</sparkle:version>
+            <sparkle:shortVersionString>4.3.3</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="plain-text"><![CDATA[V4.3.2 · 周末轮胎按套分配与返还。玩家与 AI 可复用未返还的旧胎。倍耐力策略建议改为全场通用的配方路线与进站窗口。
+            <description sparkle:format="plain-text"><![CDATA[V4.3.3 · 排位和冲刺排位的 FIA 通报栏仅随窗口可用宽度调整，切换阶段、暂停和完圈时保持位置与宽度。
 ]]></description>
-            <enclosure url="https://github.com/sherlockzang/apex44/releases/download/v4.3.2/APEX44-V4.3.2-mac.zip" length="11090370" type="application/octet-stream" sparkle:edSignature="gZe/Fcpnar//k4V3ziZMFiLczftB7CwSchPnXWi/H9C2cMlkSl2WzekRek3Jn0SFSqCQv5XWtKOK6YW2E8vhCg=="></enclosure>
+            <enclosure url="https://github.com/sherlockzang/apex44/releases/download/v4.3.3/APEX44-V4.3.3-mac.zip" length="11093370" type="application/octet-stream" sparkle:edSignature="G0FNpXFIIfUZ7cv2k2iTFru3DQeEgomAEu2kUEwbNEDeMQyX40d/cJIR+uwK2rzbvgqcJ6dKkILQy512LhV8AQ=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: CV+zxECtWCOMEcsqqQ9lguG/2+BYFZoEnAO1En4bik0tb9DkJZxmfp/gUNJe7Vkj9kC+1jLkzJo1CUYyLZOLAQ==
-length: 1368
+edSignature: TmS2HcyUg9p9Pl62byr2RB3bPBGSkMqf1fNIBzelG7RBPBmir2UA6HN97PjyN4uzVdNkIPT/zdc11YNK1RBhDQ==
+length: 1345
 -->
