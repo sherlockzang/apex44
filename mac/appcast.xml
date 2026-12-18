@@ -4,18 +4,18 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>APEX 44</title>
         <item>
-            <title>4.3.4</title>
-            <pubDate>Fri, 18 Dec 2026 14:18:20 +0800</pubDate>
-            <sparkle:version>86</sparkle:version>
-            <sparkle:shortVersionString>4.3.4</sparkle:shortVersionString>
+            <title>4.3.5</title>
+            <pubDate>Fri, 18 Dec 2026 15:48:00 +0800</pubDate>
+            <sparkle:version>87</sparkle:version>
+            <sparkle:shortVersionString>4.3.5</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="plain-text"><![CDATA[V4.3.4 · 排位和比赛综合评估雨战风险，显示红旗原因。尾流移到双车指令，车队动态与赛会通报分开。
+            <description sparkle:format="plain-text"><![CDATA[V4.3.5 · 支持按车手保留新胎和指定返胎。优化练习、排位用胎与正赛换胎预测。
 ]]></description>
-            <enclosure url="https://github.com/sherlockzang/apex44/releases/download/v4.3.4/APEX44-V4.3.4-mac.zip" length="11104300" type="application/octet-stream" sparkle:edSignature="rrmYp7Cr9HLpx6qilybb6EzZu/NlhSwJkKXI3tvrc33MEKbrBcQFuoZpGjUwUQvw+VzX9TsDVc4mKQA6urJ5Cg=="></enclosure>
+            <enclosure url="https://github.com/sherlockzang/apex44/releases/download/v4.3.5/APEX44-V4.3.5-mac.zip" length="11129066" type="application/octet-stream" sparkle:edSignature="EWe9nn1YxcT6iUVzNa1VBjNNYNVCeuRUwCu8SqxdxCmlSqNkj8tiLwgUsgPVqpUsrw3a6fyZiV45eMzZUasWCg=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: stSvjkVD5kszpiie3BvyvW3y4J8qyAMourt3z79Ko1GE2qbe/rdlFcQXHYF0xCQ9gDHz+2ght+UUzVlKJ5lfCw==
-length: 1343
+edSignature: Vlm+q9NgUARwcQGAWMOUjd/QpwV2lgCwhSxB9gX2yFB6Qtj2qjSa9Bnu+vuZuCyd/amSjHzdHSD8gMFIU0YWCw==
+length: 1313
 -->
