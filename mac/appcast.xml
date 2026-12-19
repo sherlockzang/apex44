@@ -4,18 +4,18 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>APEX 44</title>
         <item>
-            <title>4.3.5</title>
-            <pubDate>Fri, 18 Dec 2026 15:48:00 +0800</pubDate>
-            <sparkle:version>87</sparkle:version>
-            <sparkle:shortVersionString>4.3.5</sparkle:shortVersionString>
+            <title>4.7</title>
+            <pubDate>Sat, 19 Dec 2026 16:29:18 +0800</pubDate>
+            <sparkle:version>89</sparkle:version>
+            <sparkle:shortVersionString>4.7</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="plain-text"><![CDATA[V4.3.5 · 支持按车手保留新胎和指定返胎。优化练习、排位用胎与正赛换胎预测。
+            <description sparkle:format="plain-text"><![CDATA[V4.7 · 89 · 排位智能放车、阻挡调查、圈速走势。新增车队会议、一号席位谈判、人员挽留、季中换人和技术纠偏。
 ]]></description>
-            <enclosure url="https://github.com/sherlockzang/apex44/releases/download/v4.3.5/APEX44-V4.3.5-mac.zip" length="11129066" type="application/octet-stream" sparkle:edSignature="EWe9nn1YxcT6iUVzNa1VBjNNYNVCeuRUwCu8SqxdxCmlSqNkj8tiLwgUsgPVqpUsrw3a6fyZiV45eMzZUasWCg=="></enclosure>
+            <enclosure url="https://github.com/sherlockzang/apex44/releases/download/v4.7/APEX44-V4.7-mac.zip" length="11162461" type="application/octet-stream" sparkle:edSignature="bBqWgWsKxyKcwg8F/hw68e7wOINSv8kCzaj5cVb4vTBhFE96tHxgUsNjmAWXlrebSAz3znpju6e3eNUR+FmHCw=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: Vlm+q9NgUARwcQGAWMOUjd/QpwV2lgCwhSxB9gX2yFB6Qtj2qjSa9Bnu+vuZuCyd/amSjHzdHSD8gMFIU0YWCw==
-length: 1313
+edSignature: 0t4UPD6tURD83hlxS2payVq6b1Ll6+ZN42SKpViz0n3Xa0OjMGfogGZe34pl3qEkH6WBoDaP6C0+1cduVvrQAw==
+length: 1351
 -->
