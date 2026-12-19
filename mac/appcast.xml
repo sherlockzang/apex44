@@ -4,18 +4,18 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>APEX 44</title>
         <item>
-            <title>5.0</title>
-            <pubDate>Sat, 19 Dec 2026 22:21:44 +0800</pubDate>
-            <sparkle:version>91</sparkle:version>
-            <sparkle:shortVersionString>5.0</sparkle:shortVersionString>
+            <title>5.1</title>
+            <pubDate>Sat, 19 Dec 2026 23:46:24 +0800</pubDate>
+            <sparkle:version>92</sparkle:version>
+            <sparkle:shortVersionString>5.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="plain-text"><![CDATA[V5.0 · 91 · 正赛点车手看分段、名次和预计出站位置，可向工程师询问指定对手。策略推演支持并行比较、载入草稿和确认执行。赛后从名次曲线直达回放。优化回放保存，修正同配方不同磨损胎组的收益估算。保留原有布局、快捷键与存档。
+            <description sparkle:format="plain-text"><![CDATA[V5.1 · 92 · 总部新增八项部门管理及独立托管。双车零件设计、排产、试跑与装配，合同附约、人员挖角、赞助、设施及青训联赛加入赛季模拟。保留 V5.0 比赛和策略功能。
 ]]></description>
-            <enclosure url="https://github.com/sherlockzang/apex44/releases/download/v5.0/APEX44-V5.0-mac.zip" length="11736614" type="application/octet-stream" sparkle:edSignature="UJWLhI0/IDlLehqAMtPrQ4f0pM05yX5f9KpSiqNOXVUfPNqDNCiWV2i+0pKc5Eic6j/tZk5NA4FzIRwLbh1kBA=="></enclosure>
+            <enclosure url="https://github.com/sherlockzang/apex44/releases/download/v5.1/APEX44-V5.1-mac.zip" length="11838092" type="application/octet-stream" sparkle:edSignature="5umybLhF9qAqq5RLP+oo4UkfCy1NV5RmYH1up4qy1npJNGQ0lufIIdQ23M79/dcuY4L+R2rlwXFTEL7QjGxWAQ=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: EGKk4GfduuNWn3dFGOEQBfI1VTEN83ux2sCImOEJSHyS3ZOwySAOm2xeZsgI0xOEL/1KGK7gpxJDjxNKUh2ECA==
-length: 1519
+edSignature: Qk2PvlMjJEaPDSlkwfmOpMTuyEP00m25RE0JFrH2uo72eH68czb8ZTQC1AtFdopbhMQeR/uk4mwzoD94a48TDw==
+length: 1426
 -->
