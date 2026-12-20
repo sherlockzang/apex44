@@ -3,19 +3,20 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
 --><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
     <channel>
         <title>APEX 44</title>
+        <sparkle:bundleIdentifier>local.apex44.career</sparkle:bundleIdentifier>
         <item>
-            <title>6.0</title>
-            <pubDate>Sun, 20 Dec 2026 09:14:23 +0800</pubDate>
-            <sparkle:version>100</sparkle:version>
-            <sparkle:shortVersionString>6.0</sparkle:shortVersionString>
+            <title>6.0.1</title>
+            <pubDate>Sun, 20 Dec 2026 17:27:34 +0800</pubDate>
+            <sparkle:version>101</sparkle:version>
+            <sparkle:shortVersionString>6.0.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="plain-text"><![CDATA[V6.0 · 100 · 车队王朝。围场中心加入赛车平台研发、双车预案、规则表决、领队履历、集团运营和青年联赛。可从历史或虚构阵容开始生涯，也能直接挑战单站。全场地图恢复车队色圆点，实况与回放的赛车近景默认关闭，可独立开启。新增关键圈试跑、车坛年鉴、恢复点和独立备份。
+            <description sparkle:format="plain-text"><![CDATA[V6.0.1 · 101 · 优化赛道地图标签。车群密集时，车手与安全车标签统一避让，尽量保持原有方位。新增引线，方便辨认对应赛车。
 ]]></description>
-            <enclosure url="https://github.com/sherlockzang/apex44/releases/download/v6.0/APEX44-V6.0-mac.zip" length="12250242" type="application/octet-stream" sparkle:edSignature="xOatpK1QZzsNu+SQl18b8/37JZHNNM5mH8QPoOjwctyD/IBX8PSUt9Jgx5xqLWlv1m45obWb3dxFDhrkTX4xBg=="></enclosure>
+            <enclosure url="https://github.com/sherlockzang/apex44/releases/download/v6.0.1/APEX44-V6.0.1-mac.zip" length="12260359" type="application/octet-stream" sparkle:edSignature="fVmygRcX6XArjxwdT6H/zlu44QqMo8g/LY7PaH4HvYWLqbHogssb5gMfNdltdJXlxW1wItalyth8bgRAZorBDA=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: 22Bgqa3SgEraDgO2NtGpmH/k8qnFHH65xCIqtIDjrSwKcVv96t5bFPnmPZHuYJVOpdV6K39Sb5jBi7g8JrkBCg==
-length: 1578
+edSignature: AJOj6FsbI5KywqMc9Ft9TDeisQOyUPQA9SkGxsdJOJDfTIY+s/fgfD253iGJf5ZJdUCtVGP8gpwGrSRSUcNZAQ==
+length: 1459
 -->
