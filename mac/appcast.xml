@@ -4,18 +4,18 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>APEX 44</title>
         <item>
-            <title>5.1</title>
-            <pubDate>Sat, 19 Dec 2026 23:46:24 +0800</pubDate>
-            <sparkle:version>92</sparkle:version>
-            <sparkle:shortVersionString>5.1</sparkle:shortVersionString>
+            <title>6.0</title>
+            <pubDate>Sun, 20 Dec 2026 09:14:23 +0800</pubDate>
+            <sparkle:version>100</sparkle:version>
+            <sparkle:shortVersionString>6.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="plain-text"><![CDATA[V5.1 · 92 · 总部新增八项部门管理及独立托管。双车零件设计、排产、试跑与装配，合同附约、人员挖角、赞助、设施及青训联赛加入赛季模拟。保留 V5.0 比赛和策略功能。
+            <description sparkle:format="plain-text"><![CDATA[V6.0 · 100 · 车队王朝。围场中心加入赛车平台研发、双车预案、规则表决、领队履历、集团运营和青年联赛。可从历史或虚构阵容开始生涯，也能直接挑战单站。全场地图恢复车队色圆点，实况与回放的赛车近景默认关闭，可独立开启。新增关键圈试跑、车坛年鉴、恢复点和独立备份。
 ]]></description>
-            <enclosure url="https://github.com/sherlockzang/apex44/releases/download/v5.1/APEX44-V5.1-mac.zip" length="11838092" type="application/octet-stream" sparkle:edSignature="5umybLhF9qAqq5RLP+oo4UkfCy1NV5RmYH1up4qy1npJNGQ0lufIIdQ23M79/dcuY4L+R2rlwXFTEL7QjGxWAQ=="></enclosure>
+            <enclosure url="https://github.com/sherlockzang/apex44/releases/download/v6.0/APEX44-V6.0-mac.zip" length="12250242" type="application/octet-stream" sparkle:edSignature="xOatpK1QZzsNu+SQl18b8/37JZHNNM5mH8QPoOjwctyD/IBX8PSUt9Jgx5xqLWlv1m45obWb3dxFDhrkTX4xBg=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: Qk2PvlMjJEaPDSlkwfmOpMTuyEP00m25RE0JFrH2uo72eH68czb8ZTQC1AtFdopbhMQeR/uk4mwzoD94a48TDw==
-length: 1426
+edSignature: 22Bgqa3SgEraDgO2NtGpmH/k8qnFHH65xCIqtIDjrSwKcVv96t5bFPnmPZHuYJVOpdV6K39Sb5jBi7g8JrkBCg==
+length: 1578
 -->
