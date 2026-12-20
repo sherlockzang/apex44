@@ -3,20 +3,19 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
 --><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
     <channel>
         <title>APEX 44</title>
-        <sparkle:bundleIdentifier>local.apex44.career</sparkle:bundleIdentifier>
         <item>
-            <title>6.0.1</title>
-            <pubDate>Sun, 20 Dec 2026 17:27:34 +0800</pubDate>
-            <sparkle:version>101</sparkle:version>
-            <sparkle:shortVersionString>6.0.1</sparkle:shortVersionString>
+            <title>6.0.2</title>
+            <pubDate>Sun, 20 Dec 2026 17:34:35 +0800</pubDate>
+            <sparkle:version>102</sparkle:version>
+            <sparkle:shortVersionString>6.0.2</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="plain-text"><![CDATA[V6.0.1 · 101 · 优化赛道地图标签。车群密集时，车手与安全车标签统一避让，尽量保持原有方位。新增引线，方便辨认对应赛车。
+            <description sparkle:format="plain-text"><![CDATA[V6.0.2 · 102 · 在「布局」中可开关地图标签与引线。
 ]]></description>
-            <enclosure url="https://github.com/sherlockzang/apex44/releases/download/v6.0.1/APEX44-V6.0.1-mac.zip" length="12260359" type="application/octet-stream" sparkle:edSignature="fVmygRcX6XArjxwdT6H/zlu44QqMo8g/LY7PaH4HvYWLqbHogssb5gMfNdltdJXlxW1wItalyth8bgRAZorBDA=="></enclosure>
+            <enclosure url="https://github.com/sherlockzang/apex44/releases/download/v6.0.2/APEX44-V6.0.2-mac.zip" length="12260850" type="application/octet-stream" sparkle:edSignature="O/8+OIhbc29M+65jTbhy70LuDjrZPw6zdxbF6uhc3oWAM+t7G4kDlVLMcj3HB5SkAOkmrjSHoHrtPpoBDuLCCg=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: AJOj6FsbI5KywqMc9Ft9TDeisQOyUPQA9SkGxsdJOJDfTIY+s/fgfD253iGJf5ZJdUCtVGP8gpwGrSRSUcNZAQ==
-length: 1459
+edSignature: Xum0juYYunDUYWuk0kCEuoz20tOkEOaPo9UP+Va6LxdY3DwJhKqQZi4MvJqFqNMwxjcOEyjIrMWt+PCjuDAECA==
+length: 1276
 -->
