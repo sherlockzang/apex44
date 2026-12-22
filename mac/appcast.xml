@@ -4,45 +4,23 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>APEX 44</title>
         <item>
-            <title>6.1</title>
-            <pubDate>Tue, 22 Dec 2026 19:26:48 +0800</pubDate>
-            <sparkle:version>104</sparkle:version>
-            <sparkle:shortVersionString>6.1</sparkle:shortVersionString>
+            <title>6.1.1</title>
+            <pubDate>Tue, 22 Dec 2026 20:19:05 +0800</pubDate>
+            <sparkle:version>106</sparkle:version>
+            <sparkle:shortVersionString>6.1.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="plain-text"><![CDATA[V6.1 正式版 · build 104
-
-比赛
-• 每次超车单独判定，不会再借一次超车越过整串赛车。
-• 修正软、中、硬胎的工作温度。硬胎更耐用，停站次数更接近真实比赛。
-• 雨战次数减少，停雨后赛道逐圈变干，部分雨战从湿地发车。
-• 对手按赛道衰退、天气预报和进站损失决定何时进站。
-• 部分故障车可驶回维修区，安全车出现得更少。
-
-生涯
-• 对手同样从练习获益，同样疲劳和轮休，研发不再因买不起首选项目而停工。
-• 车手信任和士气会逐步恢复。签约更看重能力与潜力。
-• 法拉利竞争力保底改为可选规则。新生涯默认关闭，已有存档保持开启，可在「总部 → 策略与规则」切换。
-
-界面
-• 新增设置窗口（⌘,）。侧栏可拖动宽度，菜单栏补全。
-• 积分榜等表格可点表头排序，用方向键选行，⌘C 复制。
-• 在总部按 ⌘Z 可撤销上一个车队决定。
-
-修复与性能
-• 修复带发车处罚的车手离队后，新赛季无法开始的问题。
-• 修复关闭窗口退出时可能崩溃的问题。
-• 比赛计算速度提高约三倍。
-
-存档
-• 沿用原有生涯。首次打开旧存档前自动保留恢复点，可在存档管理中恢复。
-• 已经发车的比赛按原规则跑完，下一场起使用新模型。
-• V6.1 保存过的存档不保证能用旧版打开。更新前建议导出一次完整备份。
+            <description sparkle:format="plain-text"><![CDATA[• 切换车队生涯和赛事中心时不再闪烁。
+• 滑动正赛页的一栏时，其他栏不再跟着动。
+• 更新说明滚动不再卡顿，从第一行开始显示。
+• 从 V6.0 升级：比赛模型和界面全面更新。
+• 首次打开旧存档前会自动保留恢复点。
+• 详情见「APEX 44 → 更新记录…」。
 ]]></description>
-            <enclosure url="https://github.com/sherlockzang/apex44/releases/download/v6.1/APEX44-V6.1-mac.zip" length="12305714" type="application/octet-stream" sparkle:edSignature="nX5R4kpucFFdYAmmIf0oiKXpR7zAXHTwQWI1Y9UbcEQS1mHUNf/OdEOe47qDpRpy1Rj06WQULJnoKF/4vGqaAA=="></enclosure>
+            <enclosure url="https://github.com/sherlockzang/apex44/releases/download/v6.1.1/APEX44-V6.1.1-mac.zip" length="12324716" type="application/octet-stream" sparkle:edSignature="mruu0PE/0AJyy2cHSCdUAu8I5iFdRCsflnlR0dPdKMW3nsK5cL+27tpnwU/EF7O63W5dW+zeJWjqOr9dYOE3DA=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: M0VGszAFUC7d/q1JrEAVnVogCavR2S7VoqK6wAZG1HsaRnYoyDH+x4h/ggm6z3mxAR0ycran/GJB2BVxz9mmBg==
-length: 2688
+edSignature: sAyjvotNwTOFOeRWJfcfqOSTQ2a81VbjG1871JKieAj+oSuYTdxX/c3n0bis2qHCP+6VbZyZE8fqwzbGNFPcAg==
+length: 1555
 -->
